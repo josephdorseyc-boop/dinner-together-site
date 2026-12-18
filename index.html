@@ -61,6 +61,11 @@ button:hover{background:var(--cream)}
 .hero{gap:clamp(1rem,4vw,4rem);padding-block:2.5rem}
 h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 @media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.plan{grid-row:4}.cta{justify-content:center}.hero .note{text-align:center}.hero>div:first-child>.note{grid-row:6}.hero .cta{grid-row:5}}
+#share{margin-top:.5rem;background:var(--olive);color:white}
+.guide{border-top:1px solid var(--line);padding:2rem 0;max-width:47rem}
+.guide h3{margin:1.2rem 0 .3rem}
+.guide p{margin-bottom:.7rem}
+@media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -73,6 +78,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       <p class="lede">Pick a serving time and enter the total minutes for each dish. Try it free here. For a plan that walks you through each recipe as you cook, get Dinner, Together for iPhone and iPad.</p>
       <a class="cta" href="https://apps.apple.com/app/dinner-together/id6821527789">View on the App Store</a>
       <p class="note">Free to download. No account or subscription.</p>
+      <p class="note"><a href="christmas-dinner.html">Hosting Christmas dinner? Try a 5 PM sample menu</a></p>
     </div>
     <div class="plan" aria-labelledby="sample">
       <h2 id="sample">Your cooking schedule</h2>
@@ -87,6 +93,9 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
         <li><time>6:15 PM</time>Start potatoes</li><li><time>6:40 PM</time>Start salmon</li><li><time>6:50 PM</time>Start green beans</li><li><time>7:00 PM</time>Serve dinner</li>
       </ol>
       <button id="copy" hidden>Copy schedule</button>
+      <button id="share" hidden>Share this plan</button>
+      <p id="sharedInfo" class="note" hidden>The link includes your dish names, times and durations. Anyone with it can open their own copy.</p>
+      <input id="manual" readonly hidden aria-label="Copy this schedule link">
       <p class="note">Include prep, cooking and resting in each total. This calculator assumes dishes can cook in parallel. Check for shared oven or burner conflicts.</p>
       <noscript>Enable JavaScript to edit this example.</noscript>
     </div>
@@ -109,6 +118,16 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <script>
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
 const fields=[...controls.querySelectorAll('input')];
+const share=document.querySelector('#share'),info=document.querySelector('#sharedInfo'),manual=document.querySelector('#manual');
+function loadPlan(){
+  if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
+  try{
+    const plan=JSON.parse(decodeURIComponent(location.hash.slice(6)));
+    if(!Array.isArray(plan)||plan.length!==7||!plan.every(v=>typeof v==='string')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(plan[0]))return;
+    if(![1,3,5].every(i=>plan[i].length<=40&&!/[\u0000-\u001f]/.test(plan[i])&&/^\d{1,4}$/.test(plan[i+1])&&+plan[i+1]>0&&+plan[i+1]<1440))return;
+    fields.forEach((f,i)=>f.value=plan[i]);
+  }catch{}
+}
 function clock(minutes){
   const m=(minutes+1440)%1440;
   return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM')+(minutes<0?' (day before)':'');
@@ -116,6 +135,8 @@ function clock(minutes){
 function render(){
   copyBtn.textContent='Copy schedule';
   copyBtn.hidden=true;
+  share.textContent=navigator.share?'Share this plan':'Copy a shareable link';
+  manual.hidden=share.hidden=info.hidden=true;
   if(fields.some(f=>!f.validity.valid)){
     list.textContent='Choose a serving time and enter 1 to 1,439 whole minutes for each dish.';
     return;
@@ -130,7 +151,21 @@ function render(){
     li.append(time,label);list.append(li);
   }
   copyBtn.hidden=!navigator.clipboard;
+  share.hidden=info.hidden=false;
 }
+share.onclick=async()=>{
+  const url=location.href.split('#')[0].split('?')[0]+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  try{
+    if(navigator.share){await navigator.share({title:'Dinner, Together',text:'Here’s our dinner schedule',url});return;}
+    await navigator.clipboard.writeText(url);
+    share.textContent='Plan link copied';
+  }catch(err){
+    if(err.name==='AbortError')return;
+    manual.value=url;manual.hidden=false;manual.select();
+  }
+};
+loadPlan();
+window.addEventListener('hashchange',()=>{loadPlan();render()});
 controls.hidden=false;
 controls.addEventListener('input',render);
 copyBtn.onclick=async()=>{
