@@ -76,7 +76,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       <p class="eyebrow">Christmas dinner planner</p>
       <h1 id="headline">Christmas dinner at five?</h1>
       <p class="lede">Start with this sample menu. Change the dishes and times to match your recipes, then share the plan with whoever’s helping. For step-by-step timers, use Dinner, Together on iPhone or iPad.</p>
-      <a class="cta" href="https://apps.apple.com/app/dinner-together/id6821527789">View on the App Store</a>
+      <a class="cta" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=dinnerplanner&amp;mt=8">View on the App Store</a>
       <p class="note">Free to download. No account or subscription.</p>
     </div>
     <div class="plan" aria-labelledby="sample">
@@ -125,7 +125,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
     </div>
     <a class="badge" href="https://builtforduo.app/apps/dinner-together"><img src="https://builtforduo.app/badge/listed-light.svg" alt="Listed on Built for Duo" width="186" height="56"></a>
   </section>
-</main>
+<p class="note"><a href="creators.html" id="embed">Add this timing calculator to your recipe blog</a></p></main>
 <footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
 <script>
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
@@ -164,6 +164,7 @@ function render(){
   }
   copyBtn.hidden=!navigator.clipboard;
   share.hidden=info.hidden=false;
+  document.getElementById('embed').href='creators.html#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
 }
 share.onclick=async()=>{
   const url=location.href.split('#')[0].split('?')[0]+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Recipe Blog Widget | Dinner, Together</title>
+<meta name="description" content="Create a free interactive cooking schedule for your recipe blog or newsletter. Readers choose a dinner time and see when to start each dish.">
+<meta name="theme-color" content="#faf6ed">
+<meta name="apple-itunes-app" content="app-id=6821527789">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dinner, Together">
+<meta property="og:description" content="What time should you start cooking? Try the free dinner timing calculator.">
+<meta property="og:url" content="https://josephdorseyc-boop.github.io/dinner-together-site/creators.html">
+<link rel="canonical" href="https://josephdorseyc-boop.github.io/dinner-together-site/creators.html">
+<style>
+:root{color-scheme:light;--cream:#faf6ed;--paper:#fffdf8;--ink:#302b25;--muted:#655d52;--tomato:#9f3426;--olive:#465439;--line:#e6dfd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+.wrap{width:min(100% - 2rem,68rem);margin-inline:auto}
+a{color:var(--tomato)} a:focus-visible{outline:3px solid var(--olive);outline-offset:5px}
+header{padding-block:1.6rem;border-bottom:1px solid var(--line)}
+.wordmark{font:1.35rem Georgia,serif;display:flex;gap:.65rem;align-items:center}
+.wordmark svg{width:1.7rem;height:1.7rem;color:var(--olive)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding-block:clamp(3.2rem,8vw,7rem)}
+.eyebrow{color:var(--olive);font-size:.84rem;letter-spacing:.11em;font-weight:750;text-transform:uppercase;margin:0 0 .8rem}
+h1,h2,h3,p{margin-block-start:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.037em;line-height:1.04}
+h1{font-size:clamp(3.05rem,8vw,6.25rem);margin-bottom:1rem}
+h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:.75rem}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);max-width:32rem;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;min-height:3rem;padding:.62rem 1.2rem;border-radius:.7rem;background:var(--tomato);color:white;text-decoration:none;font-weight:720}
+.cta:hover{background:#81281e}
+.note{color:var(--muted);font-size:.9rem;margin:.8rem 0 0}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:1.4rem;padding:clamp(1.25rem,4vw,2rem);box-shadow:0 16px 40px #503f2612}
+.plan h2{font-size:2rem}
+.plan ol{list-style:none;padding:0;margin:0}
+.plan li{display:grid;grid-template-columns:5.15rem 1fr;gap:.75rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.plan time{font-size:.9rem;color:var(--olive);font-weight:740;font-variant-numeric:tabular-nums}
+.plan li:last-child{font-weight:720}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;padding-bottom:3rem}
+.features article{background:var(--paper);border:1px solid var(--line);padding:1.25rem;border-radius:1rem}
+.features h3{font-size:1.02rem;margin-bottom:.35rem}
+.features p,.duo p{color:var(--muted);margin-bottom:0}
+.duo{border-top:1px solid var(--line);padding-block:2.7rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem;flex-wrap:wrap}
+.duo p{max-width:35rem}
+.badge{display:inline-flex;border-radius:.5rem}
+.badge img{display:block;width:186px;height:56px;max-width:100%}
+footer{border-top:1px solid var(--line);padding-block:1.35rem 2.1rem;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.35rem}
+@media(max-width:720px){.hero,.features{grid-template-columns:1fr}.features{gap:.75rem}.hero{padding-bottom:2rem}}
+input,button{font:inherit;color:inherit;background:white;border:1px solid #ab9f8d;padding:.45rem;border-radius:.5rem;min-width:0;width:100%}
+button{cursor:pointer;color:var(--olive);font-weight:650}
+button:hover{background:var(--cream)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 5rem;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.serve{grid-template-columns:1fr 9rem;font-weight:650}
+.plan li{grid-template-columns:6.3rem 1fr;overflow-wrap:anywhere;line-height:1.3}
+.plan ol{margin-block:.9rem}
+.plan time{align-self:center}
+.plan .note{line-height:1.4}
+.plan h2{font-size:1.7rem}
+.hero{gap:clamp(1rem,4vw,4rem);padding-block:2.5rem}
+h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
+@media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.plan{grid-row:4}.cta{justify-content:center}.hero .note{text-align:center}.hero>div:first-child>.note{grid-row:6}.hero .cta{grid-row:5}}
+#share{margin-top:.5rem;background:var(--olive);color:white}
+.guide{border-top:1px solid var(--line);padding:2rem 0;max-width:47rem}
+.guide h3{margin:1.2rem 0 .3rem}
+.guide p{margin-bottom:.7rem}
+@media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
+
+.hero>*{min-width:0}.hero{padding-block:2rem}textarea{width:100%}#publish button{margin:.3rem 0}
+.reader header,.reader footer,.reader .hero>div.intro:first-child,.reader #controls div,.reader #copy,.reader #share,.reader #sharedInfo,.reader #manual,body:not(.reader) .credit{display:none}
+.reader .hero{display:block;padding:0}.reader .wrap{width:100%}.reader .plan{padding:1rem;box-shadow:none}.reader .plan h2{font-size:1.55rem}.reader li{padding:.55rem 0}.reader .note{font-size:.85rem}.credit a{display:block;margin:.6rem 0}.reader .pair{grid-template-columns:auto minmax(0,10rem)}.plan span{overflow-wrap:anywhere}
+[hidden]{display:none!important}@media(max-width:720px){.hero>div:first-child>.note{grid-row:auto}.hero .plan{grid-row:3}.hero{gap:1rem}}
+</style>
+</head>
+<body><script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.className='reader'</script>
+<header><div class="wrap wordmark"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V16M16 19C6 20 4 13 4 8c7 0 12 3 12 11ZM16 16c0-7 5-10 12-10 0 7-3 11-12 10Z"/></svg>Dinner, Together</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div class="intro">
+<p class="eyebrow">For recipe writers</p>
+<h1 id="headline">Give your menu a start time.</h1>
+<p class="lede">Pair a main with two sides. Enter your total times, including prep and resting. Your readers can change dinner time right inside your post.</p>
+<p>Paste the code into a custom HTML block that accepts iframes. For a newsletter, copy the menu link instead.</p>
+<div id="publish" hidden><button id="getCode" class="cta">Copy embed code</button>
+<button id="getLink">Copy menu link</button>
+<p id="status" role="status" class="note"></p><textarea hidden readonly aria-label="Copy manually" rows="5"></textarea>
+<a id="preview" target="_blank" rel="noopener">Open reader preview ↗</a></div>
+<p class="note">Free to use. No sign-up. The widget links to Dinner, Together on the App Store. Your dish names and times are public in the link and code.</p>
+</div>
+    <div class="plan" aria-labelledby="sample">
+      <h2 id="sample">When to start cooking</h2>
+      <div id="controls" hidden>
+        <label class="pair serve">Serve at <input id="serve" type="time" value="19:00" required></label>
+        <div class="pair" aria-hidden="true"><strong>Dish</strong><strong>Minutes</strong></div>
+        <div class="pair"><input aria-label="Dish 1" maxlength="40" value="Potatoes"><input aria-label="Minutes for dish 1" type="number" inputmode="numeric" min="1" max="1439" required value="45"></div>
+<div class="pair"><input aria-label="Dish 2" maxlength="40" value="Salmon"><input aria-label="Minutes for dish 2" type="number" inputmode="numeric" min="1" max="1439" required value="20"></div>
+<div class="pair"><input aria-label="Dish 3" maxlength="40" value="Green beans"><input aria-label="Minutes for dish 3" type="number" inputmode="numeric" min="1" max="1439" required value="10"></div>
+      </div>
+      <ol id="schedule" aria-live="polite" aria-atomic="true">
+        <li><time>6:15 PM</time>Start potatoes</li><li><time>6:40 PM</time>Start salmon</li><li><time>6:50 PM</time>Start green beans</li><li><time>7:00 PM</time>Serve dinner</li>
+      </ol>
+      <button id="copy" hidden>Copy schedule</button>
+      <button id="share" hidden>Share this plan</button>
+      <p id="sharedInfo" class="note" hidden>The link includes your dish names, times and durations. Anyone with it can open their own copy.</p>
+      <input id="manual" readonly hidden aria-label="Copy this schedule link">
+      <p class="note">Include prep, cooking and resting in each total. This calculator assumes dishes can cook in parallel. Check for shared oven or burner conflicts.</p>
+      <div class="credit"><a id="edit" target="_blank" rel="noopener noreferrer">Edit or share this menu ↗</a><a href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=recipewidgets&amp;mt=8" target="_blank" rel="noopener noreferrer">Get Dinner, Together on the App Store ↗</a></div><noscript>Enable JavaScript to edit this example.</noscript>
+    </div>
+  </section>
+  </main>
+<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+<script>
+const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
+const fields=[...controls.querySelectorAll('input')];
+const share=document.querySelector('#share'),info=document.querySelector('#sharedInfo'),manual=document.querySelector('#manual');
+function loadPlan(){
+  if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
+  try{
+    const plan=JSON.parse(decodeURIComponent(location.hash.slice(6)));
+    if(!Array.isArray(plan)||plan.length!==7||!plan.every(v=>typeof v==='string')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(plan[0]))return;
+    if(![1,3,5].every(i=>plan[i].length<=40&&!/[\u0000-\u001f]/.test(plan[i])&&/^\d{1,4}$/.test(plan[i+1])&&+plan[i+1]>0&&+plan[i+1]<1440))return;
+    fields.forEach((f,i)=>f.value=plan[i]);
+  }catch{}
+}
+function clock(minutes){
+  const m=(minutes+1440)%1440;
+  return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM')+(minutes<0?' (day before)':'');
+}
+const byId=id=>document.getElementById(id);
+const fallback=document.querySelector('textarea');
+async function sendCopy(value,message){
+  try{await navigator.clipboard.writeText(value);byId('status').textContent=message}
+  catch{fallback.value=value;fallback.hidden=false;fallback.select();byId('status').textContent='Select and copy the text below.'}
+}
+function render(){
+  byId('publish').hidden=true;byId('edit').hidden=true;fallback.hidden=true;byId('status').textContent='';
+  copyBtn.textContent='Copy schedule';
+  copyBtn.hidden=true;
+  share.textContent=navigator.share?'Share this plan':'Copy a shareable link';
+  manual.hidden=share.hidden=info.hidden=true;
+  if(fields.some(f=>!f.validity.valid)){
+    list.textContent='Choose a serving time and enter 1 to 1,439 whole minutes for each dish.';
+    return;
+  }
+  const end=serve.valueAsNumber/60000;
+  const rows=[1,3,5].map((i,k)=>[end-fields[i+1].valueAsNumber,'Start '+(fields[i].value.trim()||'dish '+(k+1))]).sort((a,b)=>a[0]-b[0]);
+  rows.push([end,'Serve dinner']);
+  list.replaceChildren();
+  for(const [m,task] of rows){
+    const li=document.createElement('li'), time=document.createElement('time'), label=document.createElement('span');
+    time.textContent=clock(m); label.textContent=task;
+    li.append(time,label);list.append(li);
+  }
+  copyBtn.hidden=!navigator.clipboard;
+  share.hidden=info.hidden=false;
+  const hash='#plan='+encodeURIComponent(JSON.stringify(fields.map((f,i)=>i&&i%2===0?String(f.valueAsNumber):f.value)));
+  const url='https://josephdorseyc-boop.github.io/dinner-together-site/creators.html?embed=1'+hash;
+  byId('publish').hidden=byId('edit').hidden=false;
+  byId('edit').href='https://josephdorseyc-boop.github.io/dinner-together-site/'+hash;
+  byId('preview').href=url;
+  byId('getLink').onclick=()=>sendCopy(url,'Menu link copied');
+  byId('getCode').onclick=()=>sendCopy('<iframe title="Dinner timing calculator" src="'+url+'" width="100%" height="570" loading="lazy" style="border:0" referrerpolicy="no-referrer"></iframe>','Embed code copied');
+}
+share.onclick=async()=>{
+  const url='https://josephdorseyc-boop.github.io/dinner-together-site/creators.html?embed=1'+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  try{
+    if(navigator.share){await navigator.share({title:'Dinner, Together',text:'Here’s our dinner schedule',url});return;}
+    await navigator.clipboard.writeText(url);
+    share.textContent='Plan link copied';
+  }catch(err){
+    if(err.name==='AbortError')return;
+    manual.value=url;manual.hidden=false;manual.select();
+  }
+};
+loadPlan();
+window.addEventListener('hashchange',()=>{loadPlan();render()});
+controls.hidden=false;
+controls.addEventListener('input',render);
+copyBtn.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText([...list.children].map(li=>li.firstChild.textContent+' — '+li.lastChild.textContent).join('\n'));
+    copyBtn.textContent='Schedule copied';
+  }catch{copyBtn.textContent='Select the schedule to copy manually';}
+};
+render();
+</script>
+</body>
+</html>
