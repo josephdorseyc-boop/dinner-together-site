@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晚餐時間計算機｜三道菜幾點開始煮？ | Dinner, Together</title>
+<meta name="description" content="免費繁體中文晚餐時間表。輸入上桌時間和三道菜的總需時，自動倒推何時開始準備，還能把時間表傳給家人。">
+<meta name="theme-color" content="#faf6ed">
+<meta name="apple-itunes-app" content="app-id=6821527789">
+<meta property="og:type" content="website">
+<meta property="og:title" content="幾點開始煮？三道菜一起上桌｜Dinner, Together">
+<meta property="og:description" content="選好開飯時間，倒推三道菜何時開始準備，再把時間表傳給家人。">
+<meta property="og:url" content="https://josephdorseyc-boop.github.io/dinner-together-site/zh-hant.html">
+<link rel="canonical" href="https://josephdorseyc-boop.github.io/dinner-together-site/zh-hant.html">
+<link rel="alternate" hreflang="en" href="https://josephdorseyc-boop.github.io/dinner-together-site/">
+<link rel="alternate" hreflang="zh-Hant" href="https://josephdorseyc-boop.github.io/dinner-together-site/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://josephdorseyc-boop.github.io/dinner-together-site/">
+<style>
+:root{color-scheme:light;--cream:#faf6ed;--paper:#fffdf8;--ink:#302b25;--muted:#655d52;--tomato:#9f3426;--olive:#465439;--line:#e6dfd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+.wrap{width:min(100% - 2rem,68rem);margin-inline:auto}
+a{color:var(--tomato)} a:focus-visible{outline:3px solid var(--olive);outline-offset:5px}
+header{padding-block:1.6rem;border-bottom:1px solid var(--line)}
+.wordmark{font:1.35rem Georgia,serif;display:flex;gap:.65rem;align-items:center}
+.wordmark svg{width:1.7rem;height:1.7rem;color:var(--olive)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding-block:clamp(3.2rem,8vw,7rem)}
+.eyebrow{color:var(--olive);font-size:.84rem;letter-spacing:.11em;font-weight:750;text-transform:uppercase;margin:0 0 .8rem}
+h1,h2,h3,p{margin-block-start:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.037em;line-height:1.04}
+h1{font-size:clamp(3.05rem,8vw,6.25rem);margin-bottom:1rem}
+h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:.75rem}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);max-width:32rem;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;min-height:3rem;padding:.62rem 1.2rem;border-radius:.7rem;background:var(--tomato);color:white;text-decoration:none;font-weight:720}
+.cta:hover{background:#81281e}
+.note{color:var(--muted);font-size:.9rem;margin:.8rem 0 0}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:1.4rem;padding:clamp(1.25rem,4vw,2rem);box-shadow:0 16px 40px #503f2612}
+.plan h2{font-size:2rem}
+.plan ol{list-style:none;padding:0;margin:0}
+.plan li{display:grid;grid-template-columns:5.15rem 1fr;gap:.75rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.plan time{font-size:.9rem;color:var(--olive);font-weight:740;font-variant-numeric:tabular-nums}
+.plan li:last-child{font-weight:720}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;padding-bottom:3rem}
+.features article{background:var(--paper);border:1px solid var(--line);padding:1.25rem;border-radius:1rem}
+.features h3{font-size:1.02rem;margin-bottom:.35rem}
+.features p,.duo p{color:var(--muted);margin-bottom:0}
+.duo{border-top:1px solid var(--line);padding-block:2.7rem;display:flex;align-items:center;justify-content:space-between;gap:1.6rem;flex-wrap:wrap}
+.duo p{max-width:35rem}
+.badge{display:inline-flex;border-radius:.5rem}
+.badge img{display:block;width:186px;height:56px;max-width:100%}
+footer{border-top:1px solid var(--line);padding-block:1.35rem 2.1rem;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.35rem}
+@media(max-width:720px){.hero,.features{grid-template-columns:1fr}.features{gap:.75rem}.hero{padding-bottom:2rem}}
+input,button{font:inherit;color:inherit;background:white;border:1px solid #ab9f8d;padding:.45rem;border-radius:.5rem;min-width:0;width:100%}
+button{cursor:pointer;color:var(--olive);font-weight:650}
+button:hover{background:var(--cream)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 5rem;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.serve{grid-template-columns:1fr 9rem;font-weight:650}
+.plan li{grid-template-columns:6.3rem 1fr;overflow-wrap:anywhere;line-height:1.3}
+.plan ol{margin-block:.9rem}
+.plan time{align-self:center}
+.plan .note{line-height:1.4}
+.plan h2{font-size:1.7rem}
+.hero{gap:clamp(1rem,4vw,4rem);padding-block:2.5rem}
+h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
+@media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.plan{grid-row:4}.cta{justify-content:center}.hero .note{text-align:center}.hero>div:first-child>.note{grid-row:6}.hero .cta{grid-row:5}}
+#share{margin-top:.5rem;background:var(--olive);color:white}
+.guide{border-top:1px solid var(--line);padding:2rem 0;max-width:47rem}
+.guide h3{margin:1.2rem 0 .3rem}
+.guide p{margin-bottom:.7rem}
+@media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
+.wordmark{flex-wrap:wrap}.lang{margin-left:auto;font:600 .9rem system-ui}h1{font-size:clamp(2.05rem,5.2vw,4rem);letter-spacing:0;line-height:1.23;text-wrap:balance}.lede,.note,.features p{line-height:1.75}.plan h2{font-size:1.5rem;margin-bottom:.8rem}.plan .note{line-height:1.55}.plan li{grid-template-columns:5.6rem minmax(0,1fr)}.plan button{min-height:44px}.presets{display:flex;gap:.4rem;margin:0 0 1rem;flex-wrap:wrap}.presets a{font-size:.94rem;padding:.48rem .72rem;border-radius:2rem;background:#f4eedf;text-decoration:none;color:#484320}.presets a[aria-current]{background:var(--olive);color:white}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}#share{color:white;background:var(--olive)}#recipe{display:block;margin:.5rem 0 1rem}#share[hidden],#copy[hidden]{display:none}input{font-size:1rem}.hero>*{min-width:0}.plan{min-width:0}.note a{color:var(--olive)}@media(max-width:720px){.hero>div:first-child>.note{grid-row:auto}.hero .cta{grid-row:5}.plan h2{font-size:1.3rem}.wordmark{font-size:1.14rem}.hero h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+</style>
+</head>
+<body>
+<header><div class="wrap wordmark"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V16M16 19C6 20 4 13 4 8c7 0 12 3 12 11ZM16 16c0-7 5-10 12-10 0 7-3 11-12 10Z"/></svg>Dinner, Together<a class="lang" href="./" hreflang="en" lang="en">English</a></div></header>
+<main class="wrap"><section class="hero" aria-labelledby="headline">
+<div><p class="eyebrow">免費晚餐時間計算機</p>
+<h1 id="headline">七點開飯，<br>幾點開始煮？</h1>
+<p class="lede">選好上桌時間，填入三道菜各需幾分鐘，就能看出哪道菜要先準備。改了開飯時間，整份時間表也會跟著調整。</p>
+<a class="cta" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhHantDinner&amp;mt=8">到 App Store 查看 Dinner, Together ↗</a>
+<p class="note">這個網頁免費使用，無須下載。iPhone 和 iPad 版目前為英文介面，建議搭配英文食譜使用。未來版本預計讓新使用者免費完成第一頓晚餐，之後可一次購買解鎖，無需訂閱。</p></div>
+<div class="plan"><h2>今晚煮什麼？</h2>
+<nav class="presets" aria-label="選擇範例菜單"><a id="tofu" href="?menu=tofu#kitchen">紅燒豆腐</a><a id="noodles" href="?menu=noodles#kitchen">三杯雞炒麵</a><a id="prawns" href="?menu=prawns#kitchen">蒜香茄汁蝦碌</a></nav>
+<div id="kitchen"><div id="controls" hidden><label class="pair serve">開飯時間 <input id="serve" type="time" value="19:00" required></label>
+        <div class="pair" aria-hidden="true"><strong>菜名</strong><strong>總分鐘數</strong></div>
+        <div class="pair"><input aria-label="第 1 道菜" maxlength="40" value="紅燒豆腐"><input aria-label="第 1 道菜的總分鐘數" type="number" inputmode="numeric" min="1" max="1439" required value="25"></div>
+<div class="pair"><input aria-label="第 2 道菜" maxlength="40" value="白飯"><input aria-label="第 2 道菜的總分鐘數" type="number" inputmode="numeric" min="1" max="1439" required value="45"></div>
+<div class="pair"><input aria-label="第 3 道菜" maxlength="40" value="清炒青菜"><input aria-label="第 3 道菜的總分鐘數" type="number" inputmode="numeric" min="1" max="1439" required value="10"></div>
+      </div>
+      
+<ol id="schedule" aria-live="polite" aria-atomic="true"></ol></div>
+<div class="tools"><button id="copy" hidden>複製時間表</button><button id="share" hidden>分享時間表</button></div>
+<p class="note" id="sharedInfo" hidden>分享連結包含菜名、所需時間和開飯時間。收到連結的人可以自行修改副本。</p>
+<input id="manual" readonly hidden aria-label="複製時間表連結">
+<p class="note">範例時間僅供排程，請把備料、烹煮和靜置時間都算進去。這份時間表假設三道菜可以同時進行，請先確認爐口與鍋具是否足夠，並依食譜確認熟度。</p>
+<noscript>請開啟 JavaScript 以計算時間。</noscript></div></section>
+<section class="features" aria-label="使用提示"><article><h3>今晚的靈感</h3><p>主菜食譜來自原作者，配菜和時間安排由我們示範。</p><a id="recipe" href="https://muxikitchen.pixnet.net/blog/posts/16021301250">慕曦a台味廚房 · 紅燒豆腐 ↗</a></article><article><h3>家人晚點到？</h3><p>還沒開火的話，把開飯時間從七點改到七點半，三道菜的開始時間就會一起延後半小時。</p></article><article><h3>分工更輕鬆</h3><p>把時間表貼到家庭群組，大家就知道誰先煮飯、誰最後炒青菜。</p></article></section></main>
+<footer><nav class="wrap" aria-label="頁尾"><a href="./">English</a><a href="support.html">支援（英文）</a><a href="privacy.html">隱私權（英文）</a></nav></footer>
+<script>
+const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
+const fields=[...controls.querySelectorAll('input')];
+const share=document.querySelector('#share'),info=document.querySelector('#sharedInfo'),manual=document.querySelector('#manual');
+const menus={"prawns":["蒜香茄汁蝦碌","25","白飯","45","蒜蓉炒菜心","10","基絲汀《簡易食譜》","https://www.christinesrecipes.com/2009/01/fried-prawns-in-tomato-sauce.html"],"noodles":["三杯雞炒麵","20","涼拌小黃瓜","30","蛋花湯","12","Tiffy Cooks","https://tiffycooks.com/3-cup-chicken-noodle-stir-fry-20-minutes-only/"],"tofu":["紅燒豆腐","25","白飯","45","清炒青菜","10","慕曦a台味廚房","https://muxikitchen.pixnet.net/blog/posts/16021301250"]};
+const requested=new URLSearchParams(location.search).get('menu');
+const key=Object.keys(menus).includes(requested)?requested:'tofu';
+const preset=menus[key];
+document.getElementById(key).setAttribute('aria-current','page');
+const original=document.getElementById('recipe');
+original.href=preset[7];original.textContent=preset[6]+' · '+preset[0]+' ↗';
+if(key==='prawns'){
+ document.querySelector('h1').textContent='今晚七點開飯，幾點開始煮餸？';
+ document.querySelector('.lede').textContent='輸入三道餸各自要幾耐，就知道幾點要開始準備。屋企人遲半個鐘返？改一改開飯時間，成張時間表即刻更新。';
+}
+fields.slice(1).forEach((el,i)=>el.value=preset[i]);
+function loadPlan(){
+  if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
+  try{
+    const plan=JSON.parse(decodeURIComponent(location.hash.slice(6)));
+    if(!Array.isArray(plan)||plan.length!==7||!plan.every(v=>typeof v==='string')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(plan[0]))return;
+    if(![1,3,5].every(i=>plan[i].length<=40&&!/[\u0000-\u001f]/.test(plan[i])&&/^\d{1,4}$/.test(plan[i+1])&&+plan[i+1]>0&&+plan[i+1]<1440))return;
+    fields.forEach((f,i)=>f.value=plan[i]);
+  }catch{}
+}
+function clock(minutes){
+  const m=(minutes+1440)%1440;
+  return (minutes<0?'前一天 ':'')+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+}
+function render(){
+  copyBtn.textContent='複製時間表';
+  copyBtn.hidden=true;
+  share.textContent=navigator.share?'分享時間表':'複製連結';
+  manual.hidden=share.hidden=info.hidden=true;
+  if(fields.some(f=>!f.validity.valid)){
+    list.textContent='請選擇開飯時間，並為每道菜輸入 1 到 1,439 之間的整數分鐘。';
+    return;
+  }
+  const end=serve.valueAsNumber/60000;
+  const rows=[1,3,5].map((i,k)=>[end-fields[i+1].valueAsNumber,'開始準備 '+(fields[i].value.trim()||'菜色 '+(k+1))]).sort((a,b)=>a[0]-b[0]);
+  rows.push([end,'開飯']);
+  list.replaceChildren();
+  for(const [m,task] of rows){
+    const li=document.createElement('li'), time=document.createElement('time'), label=document.createElement('span');
+    time.textContent=clock(m); label.textContent=task;
+    li.append(time,label);list.append(li);
+  }
+  copyBtn.hidden=!navigator.clipboard;
+  share.hidden=info.hidden=false;
+}
+share.onclick=async()=>{
+  const url=location.href.split('#')[0].split('?')[0]+'?menu='+key+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  try{
+    if(navigator.share){await navigator.share({title:'Dinner, Together',text:'今晚的晚餐時間表',url});return;}
+    await navigator.clipboard.writeText(url);
+    share.textContent='已複製連結';
+  }catch(err){
+    if(err.name==='AbortError')return;
+    manual.value=url;manual.hidden=false;manual.select();
+  }
+};
+loadPlan();
+window.addEventListener('hashchange',()=>{loadPlan();render()});
+controls.hidden=false;
+controls.addEventListener('input',render);
+copyBtn.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText([...list.children].map(li=>li.firstChild.textContent+' — '+li.lastChild.textContent).join('\n'));
+    copyBtn.textContent='已複製時間表';
+  }catch{copyBtn.textContent='請選取時間表以手動複製';}
+};
+render();
+</script>
+</body>
+</html>
