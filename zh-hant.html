@@ -70,6 +70,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 .guide p{margin-bottom:.7rem}
 @media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
 .wordmark{flex-wrap:wrap}.lang{margin-left:auto;font:600 .9rem system-ui}h1{font-size:clamp(2.05rem,5.2vw,4rem);letter-spacing:0;line-height:1.23;text-wrap:balance}.lede,.note,.features p{line-height:1.75}.plan h2{font-size:1.5rem;margin-bottom:.8rem}.plan .note{line-height:1.55}.plan li{grid-template-columns:5.6rem minmax(0,1fr)}.plan button{min-height:44px}.presets{display:flex;gap:.4rem;margin:0 0 1rem;flex-wrap:wrap}.presets a{font-size:.94rem;padding:.48rem .72rem;border-radius:2rem;background:#f4eedf;text-decoration:none;color:#484320}.presets a[aria-current]{background:var(--olive);color:white}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}#share{color:white;background:var(--olive)}#recipe{display:block;margin:.5rem 0 1rem}#share[hidden],#copy[hidden]{display:none}input{font-size:1rem}.hero>*{min-width:0}.plan{min-width:0}.note a{color:var(--olive)}@media(max-width:720px){.hero>div:first-child>.note{grid-row:auto}.hero .cta{grid-row:5}.plan h2{font-size:1.3rem}.wordmark{font-size:1.14rem}.hero h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+.quiz{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap;padding:1rem 0 2rem}.quiz a{padding:.5rem 0;text-underline-offset:.24rem}#share{margin-top:0}#copyBoth{grid-column:1/-1}.pair>*{min-width:0}@media print{.quiz{display:none}}
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <div><p class="eyebrow">免費晚餐時間計算機</p>
 <h1 id="headline">七點開飯，<br>幾點開始煮？</h1>
 <p class="lede">選好上桌時間，填入三道菜各需幾分鐘，就能看出哪道菜要先準備。改了開飯時間，整份時間表也會跟著調整。</p>
-<a class="cta" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhHantDinner&amp;mt=8">到 App Store 查看 Dinner, Together ↗</a>
+<a id="appLink" class="cta" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhHantDinner&amp;mt=8">到 App Store 查看 Dinner, Together ↗</a>
 <p class="note">這個網頁免費使用，無須下載。iPhone 和 iPad 版目前為英文介面，建議搭配英文食譜使用。未來版本預計讓新使用者免費完成第一頓晚餐，之後可一次購買解鎖，無需訂閱。</p></div>
 <div class="plan"><h2>今晚煮什麼？</h2>
 <nav class="presets" aria-label="選擇範例菜單"><a id="tofu" href="?menu=tofu#kitchen">紅燒豆腐</a><a id="noodles" href="?menu=noodles#kitchen">三杯雞炒麵</a><a id="prawns" href="?menu=prawns#kitchen">蒜香茄汁蝦碌</a></nav>
@@ -90,11 +91,12 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       </div>
       
 <ol id="schedule" aria-live="polite" aria-atomic="true"></ol></div>
-<div class="tools"><button id="copy" hidden>複製時間表</button><button id="share" hidden>分享時間表</button></div>
+<div class="tools"><button id="copy" hidden>複製時間表</button><button id="share" hidden>分享時間表</button><button id="copyBoth" hidden>複製時間表和連結</button></div>
 <p class="note" id="sharedInfo" hidden>分享連結包含菜名、所需時間和開飯時間。收到連結的人可以自行修改副本。</p>
 <input id="manual" readonly hidden aria-label="複製時間表連結">
 <p class="note">範例時間僅供排程，請把備料、烹煮和靜置時間都算進去。這份時間表假設三道菜可以同時進行，請先確認爐口與鍋具是否足夠，並依食譜確認熟度。</p>
 <noscript>請開啟 JavaScript 以計算時間。</noscript></div></section>
+<nav class="quiz" aria-label="晚餐時間小測驗"><strong>七點開飯，你會先煮哪一道？</strong> <a href="tw-dinner.html">台灣篇 · 炒青菜</a> <a href="hk-dinner.html">香港篇 · 煮蝦碌</a></nav>
 <section class="features" aria-label="使用提示"><article><h3>今晚的靈感</h3><p>主菜食譜來自原作者，配菜和時間安排由我們示範。</p><a id="recipe" href="https://muxikitchen.pixnet.net/blog/posts/16021301250">慕曦a台味廚房 · 紅燒豆腐 ↗</a></article><article><h3>家人晚點到？</h3><p>還沒開火的話，把開飯時間從七點改到七點半，三道菜的開始時間就會一起延後半小時。</p></article><article><h3>分工更輕鬆</h3><p>把時間表貼到家庭群組，大家就知道誰先煮飯、誰最後炒青菜。</p></article></section></main>
 <footer><nav class="wrap" aria-label="頁尾"><a href="./">English</a><a href="support.html">支援（英文）</a><a href="privacy.html">隱私權（英文）</a></nav></footer>
 <script>
@@ -105,6 +107,15 @@ const menus={"prawns":["蒜香茄汁蝦碌","25","白飯","45","蒜蓉炒菜心"
 const requested=new URLSearchParams(location.search).get('menu');
 const key=Object.keys(menus).includes(requested)?requested:'tofu';
 const preset=menus[key];
+const source=new URLSearchParams(location.search).get('src');
+const tag=/^(?:hk|tw)(?:Quiz|FB|TG|LINE|Copy|Editor|Launch)$/.test(source||'')?source:source==='shared'?'shared':'';
+const appLink=document.querySelector('#appLink'),copyBoth=document.querySelector('#copyBoth');
+if(tag){
+ const appUrl=new URL(appLink.href);
+ appUrl.searchParams.set('ct',tag==='shared'?'zhShare':'zh'+tag);
+ appLink.href=appUrl.href;
+ document.querySelectorAll('.presets a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('src',tag);a.href=u.href});
+}
 document.getElementById(key).setAttribute('aria-current','page');
 const original=document.getElementById('recipe');
 original.href=preset[7];original.textContent=preset[6]+' · '+preset[0]+' ↗';
@@ -127,6 +138,7 @@ function clock(minutes){
   return (minutes<0?'前一天 ':'')+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 }
 function render(){
+  copyBoth.hidden=true;copyBoth.textContent='複製時間表和連結';
   copyBtn.textContent='複製時間表';
   copyBtn.hidden=true;
   share.textContent=navigator.share?'分享時間表':'複製連結';
@@ -145,10 +157,18 @@ function render(){
     li.append(time,label);list.append(li);
   }
   copyBtn.hidden=!navigator.clipboard;
-  share.hidden=info.hidden=false;
+  share.hidden=info.hidden=copyBoth.hidden=false;
 }
+function planURL(){
+  return location.href.split('#')[0].split('?')[0]+'?menu='+key+'&src=shared#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+}
+copyBoth.onclick=async()=>{
+ const text=[...list.children].map(li=>li.firstChild.textContent+' — '+li.lastChild.textContent).join('\n')+'\nDinner, Together · '+planURL();
+ try{await navigator.clipboard.writeText(text);copyBoth.textContent='已複製時間表和連結';}
+ catch{manual.value=planURL();manual.hidden=false;manual.select();copyBoth.textContent='請手動複製下方連結';}
+};
 share.onclick=async()=>{
-  const url=location.href.split('#')[0].split('?')[0]+'?menu='+key+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  const url=planURL();
   try{
     if(navigator.share){await navigator.share({title:'Dinner, Together',text:'今晚的晚餐時間表',url});return;}
     await navigator.clipboard.writeText(url);
