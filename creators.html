@@ -72,6 +72,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 .reader .hero{display:block;padding:0}.reader .wrap{width:100%}.reader .plan{padding:1rem;box-shadow:none}.reader .plan h2{font-size:1.55rem}.reader li{padding:.55rem 0}.reader .note{font-size:.85rem}.credit a{display:block;margin:.6rem 0}.reader .pair{grid-template-columns:auto minmax(0,10rem)}.plan span{overflow-wrap:anywhere}
 [hidden]{display:none!important}@media(max-width:720px){.hero>div:first-child>.note{grid-row:auto}.hero .plan{grid-row:3}.hero{gap:1rem}}
 </style>
+<link rel="icon" href="dinner-together-icon.png">
 </head>
 <body><script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.className='reader'</script>
 <header><div class="wrap wordmark"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V16M16 19C6 20 4 13 4 8c7 0 12 3 12 11ZM16 16c0-7 5-10 12-10 0 7-3 11-12 10Z"/></svg>Dinner, Together</div></header>
@@ -82,6 +83,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <h1 id="headline">Give your menu a start time.</h1>
 <p class="lede">Pair a main with two sides. Enter your total times, including prep and resting. Your readers can change dinner time right inside your post.</p>
 <p>Paste the code into a custom HTML block that accepts iframes. For a newsletter, copy the menu link instead.</p>
+<p class="note">See what happens when dinner runs late. <a href="watch.html">Watch or download a 16-second clip</a> in English, Taiwanese Mandarin or Cantonese.</p>
 <div id="publish" hidden><button id="getCode" class="cta">Copy embed code</button>
 <button id="getLink">Copy menu link</button>
 <p id="status" role="status" class="note"></p><textarea hidden readonly aria-label="Copy manually" rows="5"></textarea>
@@ -109,7 +111,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
     </div>
   </section>
   </main>
-<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="watch.html">Timing videos</a></nav></footer>
 <script>
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
 const fields=[...controls.querySelectorAll('input')];

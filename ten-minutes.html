@@ -121,6 +121,7 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 <h2 id="app-title">Try it with your own recipes</h2>
 <p class="pitch">Dinner, Together works backward from one serving time for up to four recipes. Try a delay in practice without using your free dinner.</p>
 <a id="get" class="get" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=roastDelay&amp;mt=8">View on the App Store ↗</a>
+<p class="terms"><a href="watch.html">Watch the 16-second video ↗</a></p>
 <p class="terms">One dinner free on iPhone and iPad. A single purchase unlocks future dinners. No subscription or account required.</p>
 </section>
 </main>
@@ -145,7 +146,7 @@ function show(n) {
   })
   document.getElementById('message').textContent = data.status[delay/10]
   const url = new URL(store.href)
-  const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share'})[query.get('src')]
+  const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share',clip:'Clip'})[query.get('src')]
   const src = typeof channel==='string' ? channel : ''
   url.searchParams.set('ct',data.ct+src+(delay?'Try':''))
   store.href = url.href

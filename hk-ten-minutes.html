@@ -121,6 +121,7 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 <h2 id="app-title">換成你屋企嘅拿手菜</h2>
 <p class="pitch">Dinner, Together 按開飯時間倒數，幫你排好最多四道餸嘅步驟。用練習模式試吓遲咗點調整，唔會用咗免費嗰餐。</p>
 <a id="get" class="get" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=hkRiceDelay&amp;mt=8">去 App Store 睇英文版 App ↗</a>
+<p class="terms"><a href="hk-watch.html">睇 16 秒示範短片 ↗</a></p>
 <p class="terms">iPhone 同 iPad 版用英文介面，建議用英文食譜。第一餐免費，之後一次過付費就可以永久解鎖，唔使訂閱或者開戶口。</p>
 </section>
 </main>
@@ -145,7 +146,7 @@ function show(n) {
   })
   document.getElementById('message').textContent = data.status[delay/10]
   const url = new URL(store.href)
-  const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share'})[query.get('src')]
+  const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share',clip:'Clip'})[query.get('src')]
   const src = typeof channel==='string' ? channel : ''
   url.searchParams.set('ct',data.ct+src+(delay?'Try':''))
   store.href = url.href

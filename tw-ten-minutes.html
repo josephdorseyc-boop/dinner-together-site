@@ -121,6 +121,7 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 <h2 id="app-title">換成你家的拿手菜</h2>
 <p class="pitch">Dinner, Together 可依開飯時間倒推最多四道菜的步驟。試試練習模式，看看進度落後時怎麼調整，不會用掉免費的第一餐。</p>
 <a id="get" class="get" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=twRiceDelay&amp;mt=8">到 App Store 查看英文版 App ↗</a>
+<p class="terms"><a href="tw-watch.html">看 16 秒示範影片 ↗</a></p>
 <p class="terms">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費，之後可一次付費永久解鎖，無須訂閱或註冊。</p>
 </section>
 </main>
@@ -145,7 +146,7 @@ function show(n) {
   })
   document.getElementById('message').textContent = data.status[delay/10]
   const url = new URL(store.href)
-  const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share'})[query.get('src')]
+  const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share',clip:'Clip'})[query.get('src')]
   const src = typeof channel==='string' ? channel : ''
   url.searchParams.set('ct',data.ct+src+(delay?'Try':''))
   store.href = url.href
