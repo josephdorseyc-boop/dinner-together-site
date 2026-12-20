@@ -63,7 +63,7 @@ button:hover{background:var(--cream)}
 .plan h2{font-size:1.7rem}
 .hero{gap:clamp(1rem,4vw,4rem);padding-block:2.5rem}
 h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
-@media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.plan{grid-row:4}.cta{justify-content:center}.hero .note{text-align:center}.hero>div:first-child>.note{grid-row:6}.hero .cta{grid-row:5}}
+@media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.plan{grid-row:4}.cta{justify-content:center}.hero .note{text-align:center}.hero>div:first-child>.note{grid-row:auto}.hero .cta{grid-row:5}}
 #share{margin-top:.5rem;background:var(--olive);color:white}
 .guide{border-top:1px solid var(--line);padding:2rem 0;max-width:47rem}
 .guide h3{margin:1.2rem 0 .3rem}
@@ -79,8 +79,8 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       <p class="eyebrow">Dinner timing calculator</p>
       <h1 id="headline">When should I start cooking?</h1>
       <p class="lede">Pick a serving time and enter the total minutes for each dish. Try it free here. For a plan that walks you through each recipe as you cook, get Dinner, Together for iPhone and iPad.</p>
-      <a class="cta" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=dinnerplanner&amp;mt=8">View on the App Store</a>
-      <p class="note">Free to download. No account or subscription.</p>
+      <a class="cta" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=dinnerplanner&amp;mt=8">Try Dinner, Together on the App Store ↗</a>
+      <p class="note">This web planner is free. In the app, practice as often as you like and cook your first dinner free. One payment unlocks future dinners. No subscription.</p>
       <p class="note"><a href="christmas-dinner.html">Hosting Christmas dinner? Try a 5 PM sample menu</a></p>
     </div>
     <div class="plan" aria-labelledby="sample">
@@ -106,7 +106,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
   <section class="features" aria-label="How it works">
     <article><h3>Bring your own recipes</h3><p>Scan a recipe card, add screenshots, or import a supported link.</p></article>
     <article><h3>Know what to do next</h3><p>See which step needs you now, what’s on a timer, and what’s coming up.</p></article>
-    <article><h3>Adjust when plans change</h3><p>Running behind? Review a new dinner time before anything changes.</p></article>
+    <article><h3>Adjust when plans change</h3><p>Try a 10-minute delay in the practice menu. See how the timing changes without using your free dinner.</p></article>
   </section>
   <section class="duo" aria-labelledby="duo">
     <div>
@@ -117,8 +117,16 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
     <a class="badge" href="https://builtforduo.app/apps/dinner-together"><img src="https://builtforduo.app/badge/listed-light.svg" alt="Listed on Built for Duo" width="186" height="56"></a>
   </section>
 <p class="note"><a href="creators.html" id="embed">Add this timing calculator to your recipe blog</a></p></main>
-<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://www.facebook.com/profile.php?id=61597939376678" rel="noreferrer">Facebook</a></nav></footer>
 <script>
+const appCTA=document.querySelector('a.cta');
+const source=new URLSearchParams(location.search).get('src');
+const campaign=source==='shared'?'sharedDinner':source==='fbLaunch'?'launchFB':'';
+if(campaign){
+  const storeURL=new URL(appCTA.href);
+  storeURL.searchParams.set('ct',campaign);
+  appCTA.href=storeURL.href;
+}
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
 const fields=[...controls.querySelectorAll('input')];
 const share=document.querySelector('#share'),info=document.querySelector('#sharedInfo'),manual=document.querySelector('#manual');
@@ -158,7 +166,7 @@ function render(){
   document.getElementById('embed').href='creators.html#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
 }
 share.onclick=async()=>{
-  const url=location.href.split('#')[0].split('?')[0]+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  const url=location.href.split('#')[0].split('?')[0]+'?src=shared#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
   try{
     if(navigator.share){await navigator.share({title:'Dinner, Together',text:'Here’s our dinner schedule',url});return;}
     await navigator.clipboard.writeText(url);

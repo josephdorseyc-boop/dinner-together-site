@@ -27,6 +27,7 @@ small{font-weight:700;letter-spacing:.12em;color:#536840}h1{font:700 clamp(1.7re
 .go{display:block;margin-top:1rem;background:#9f3426;border:0}.go:hover{background:#81281e}
 h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8rem 0}li{display:flex;align-items:center;gap:.85rem;padding:.55rem 0;border-top:1px solid #e6dfd2}time{color:#435639;font-weight:700;font-variant-numeric:tabular-nums}li span{flex:1}li em{font-style:normal;font-size:.85rem;color:#6b604b}
 #solution{color:#465439;font-weight:bold;margin-top:1rem}.fine,footer{font-size:.89rem;color:#635b4f}.links>*{flex:1;white-space:nowrap}.links a,.links button{padding:.8rem .45rem;font-size:.9rem}input{width:100%;font-size:1rem}a:focus-visible,button:focus-visible{outline:3px solid #b64a35;outline-offset:3px}
+.app{border-block:1px solid #e4d9c4;padding:.95rem 0 .55rem}.app h2{margin:0;font-size:1.1rem}.app p{margin:.3rem 0}.app a{display:inline-block;font-weight:700;padding:.6rem 0;color:#8f3024}footer{gap:1rem}
 </style></head>
 <body><header><a href="zh-hant.html">Dinner, Together</a><a href="hk-dinner.html">香港版</a></header>
 <main><small>晚餐時間小測驗　／　19:00</small><h1>今晚七點開飯，<br>幾點開始炒青菜？</h1>
@@ -35,23 +36,30 @@ h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8re
 <div id="solution" aria-live="polite"></div>
 <section id="result" hidden><ol><li><time>18:15</time><span>白飯</span><em>45 分鐘</em></li><li><time>18:35</time><span>紅燒豆腐</span><em>25 分鐘</em></li><li><time>18:50</time><span>清炒青菜</span><em>10 分鐘</em></li><li><time>19:00</time><strong>開飯</strong></li></ol><p>如果家人說晚半小時到呢？把開飯時間改成 19:30，看看三道菜各要幾點開始。</p></section>
 <a class="go" href="zh-hant.html?menu=tofu&amp;src=twQuiz#kitchen">改成我家的晚餐　→</a>
-<p class="fine">網頁免費使用，免下載。iPhone 和 iPad 版為英文介面。</p>
+<p class="fine">網頁版免費使用，免下載。App 為英文介面，建議使用英文食譜。</p>
+<section class="app"><h2>想讓每道菜都有自己的計時器？</h2>
+<p>新用戶可免費煮第一餐。之後一次付費即可永久解鎖，無須訂閱。</p>
+<a id="getApp" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhtwQuiz&amp;mt=8" rel="noreferrer">到 App Store 查看 Dinner, Together ↗</a></section>
 <h2>考考一起煮飯的人</h2>
 <nav class="links" aria-label="分享挑戰">
 <a rel="noopener noreferrer" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjosephdorseyc-boop.github.io%2Fdinner-together-site%2Ftw-dinner.html%3Fsrc%3DtwFB">Facebook</a>
 <a rel="noopener noreferrer" target="_blank" href="https://t.me/share/url?url=https%3A%2F%2Fjosephdorseyc-boop.github.io%2Fdinner-together-site%2Ftw-dinner.html%3Fsrc%3DtwTG&amp;text=%E4%BB%8A%E6%99%9A%E4%B8%83%E9%BB%9E%E9%96%8B%E9%A3%AF%EF%BC%8C%E7%82%92%E9%9D%92%E8%8F%9C%E5%8F%AA%E8%A6%81%2010%20%E5%88%86%E9%90%98%E3%80%82%E4%BD%A0%E6%9C%83%E5%85%88%E7%85%AE%E9%A3%AF%EF%BC%8C%E9%82%84%E6%98%AF%E5%85%88%E5%81%9A%E8%B1%86%E8%85%90%EF%BC%9F%E4%BE%86%E6%8E%92%E6%8E%92%E7%9C%8B%EF%BC%81">Telegram</a>
 <a rel="noopener noreferrer" target="_blank" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjosephdorseyc-boop.github.io%2Fdinner-together-site%2Ftw-dinner.html%3Fsrc%3DtwLINE">LINE</a>
 <button id="copy" hidden>複製挑戰連結</button></nav><input id="manual" readonly hidden aria-label="挑戰連結">
-</main><footer><a href="./">English</a><a href="privacy.html">隱私權（英文）</a></footer>
+</main><footer><a href="https://www.facebook.com/profile.php?id=61597939376678" rel="noreferrer">Facebook</a><a href="./">English</a><a href="privacy.html">隱私權（英文）</a></footer>
 <script>
 const region='tw', page='https://josephdorseyc-boop.github.io/dinner-together-site/tw-dinner.html', source=new URLSearchParams(location.search).get('src');
 const code=['FB','TG','LINE','Copy','Editor','Launch'].map(s=>region+s).includes(source)?source:region+'Quiz';
 document.querySelector('.go').href='zh-hant.html?menu=tofu&src='+code+'#kitchen';
+const storeLink=document.querySelector('#getApp'),appURL=new URL(storeLink.href);
+appURL.searchParams.set('ct','zh'+code);
+storeLink.href=appURL.href;
+document.querySelector('header a').href=document.querySelector('.go').href.split('#')[0];
 const answers=document.querySelector('.answers'),buttons=answers.querySelectorAll('button');
 answers.hidden=false;answers.style.display='flex';
 buttons.forEach((button,i)=>button.onclick=()=>{
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
- const intro=i===2?'答對了！':i<2?'這樣青菜會提早炒好。':'咁就要遲啲先食得喇。';
+ const intro=i===2?'答對了！':'這樣青菜會提早炒好。';
  document.querySelector('#solution').textContent=intro+'七點往前推 10 分鐘，18:50 開始炒青菜。';
  document.querySelector('#result').hidden=false;
 });
