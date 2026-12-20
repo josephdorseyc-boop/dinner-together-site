@@ -22,7 +22,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,s
 .wrap{width:min(100% - 2rem,68rem);margin-inline:auto}
 a{color:var(--tomato)} a:focus-visible{outline:3px solid var(--olive);outline-offset:5px}
 header{padding-block:1.6rem;border-bottom:1px solid var(--line)}
-.wordmark{font:1.35rem Georgia,serif;display:flex;gap:.65rem;align-items:center}
+.wordmark{font:clamp(1.12rem,5.4vw,1.35rem) Georgia,serif;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
 .wordmark svg{width:1.7rem;height:1.7rem;color:var(--olive)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,7vw,6rem);padding-block:clamp(3.2rem,8vw,7rem)}
 .eyebrow{color:var(--olive);font-size:.84rem;letter-spacing:.11em;font-weight:750;text-transform:uppercase;margin:0 0 .8rem}
@@ -31,7 +31,7 @@ h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.037em;line-heig
 h1{font-size:clamp(3.05rem,8vw,6.25rem);margin-bottom:1rem}
 h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:.75rem}
 .lede{font-size:clamp(1.05rem,2vw,1.25rem);max-width:32rem;color:var(--muted)}
-.cta{display:inline-flex;align-items:center;min-height:3rem;padding:.62rem 1.2rem;border-radius:.7rem;background:var(--tomato);color:white;text-decoration:none;font-weight:720}
+.cta{display:inline-flex;max-width:100%;text-align:center;align-items:center;min-height:3rem;padding:.62rem 1.2rem;border-radius:.7rem;background:var(--tomato);color:white;text-decoration:none;font-weight:720}
 .cta:hover{background:#81281e}
 .note{color:var(--muted);font-size:.9rem;margin:.8rem 0 0}
 .plan{background:var(--paper);border:1px solid var(--line);border-radius:1.4rem;padding:clamp(1.25rem,4vw,2rem);box-shadow:0 16px 40px #503f2612}
@@ -63,13 +63,13 @@ button:hover{background:var(--cream)}
 .plan h2{font-size:1.7rem}
 .hero{gap:clamp(1rem,4vw,4rem);padding-block:2.5rem}
 h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
-@media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.plan{grid-row:4}.cta{justify-content:center}.hero .note{text-align:center}.hero>div:first-child>.note{grid-row:6}.hero .cta{grid-row:5}}
+@media(max-width:720px){header{padding-block:.8rem}.hero{padding-top:1.4rem}.lede{font-size:1rem}.plan{padding:1rem}.hero>div:first-child{display:contents}.hero{gap:.75rem}.hero p,.hero h1{margin:0}.cta{justify-content:center;text-align:center}.hero .note{text-align:center}}
 #share{margin-top:.5rem;background:var(--olive);color:white}
 .guide{border-top:1px solid var(--line);padding:2rem 0;max-width:47rem}
 .guide h3{margin:1.2rem 0 .3rem}
 .guide p{margin-bottom:.7rem}
 @media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
-.wordmark{flex-wrap:wrap}.lang{margin-left:auto;font:600 .9rem system-ui}h1{font-size:clamp(2.05rem,5.2vw,4rem);letter-spacing:0;line-height:1.23;text-wrap:balance}.lede,.note,.features p{line-height:1.75}.plan h2{font-size:1.5rem;margin-bottom:.8rem}.plan .note{line-height:1.55}.plan li{grid-template-columns:5.6rem minmax(0,1fr)}.plan button{min-height:44px}.presets{display:flex;gap:.4rem;margin:0 0 1rem;flex-wrap:wrap}.presets a{font-size:.94rem;padding:.48rem .72rem;border-radius:2rem;background:#f4eedf;text-decoration:none;color:#484320}.presets a[aria-current]{background:var(--olive);color:white}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}#share{color:white;background:var(--olive)}#recipe{display:block;margin:.5rem 0 1rem}#share[hidden],#copy[hidden]{display:none}input{font-size:1rem}.hero>*{min-width:0}.plan{min-width:0}.note a{color:var(--olive)}@media(max-width:720px){.hero>div:first-child>.note{grid-row:auto}.hero .cta{grid-row:5}.plan h2{font-size:1.3rem}.wordmark{font-size:1.14rem}.hero h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+.lang{margin-left:auto;font:600 .9rem system-ui}h1{font-size:clamp(2.05rem,5.2vw,4rem);letter-spacing:0;line-height:1.23;text-wrap:balance}.lede,.note,.features p{line-height:1.75}.plan h2{font-size:1.5rem;margin-bottom:.8rem}.plan .note{line-height:1.55}.plan li{grid-template-columns:5.6rem minmax(0,1fr)}.plan button{min-height:44px}.presets{display:flex;gap:.4rem;margin:0 0 1rem;flex-wrap:wrap}.presets a{font-size:.94rem;padding:.48rem .72rem;border-radius:2rem;background:#f4eedf;text-decoration:none;color:#484320}.presets a[aria-current]{background:var(--olive);color:white}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}#share{color:white;background:var(--olive)}#recipe{display:block;margin:.5rem 0 1rem}#share[hidden],#copy[hidden]{display:none}input{font-size:1rem}.hero>*{min-width:0}.plan{min-width:0}.note a{color:var(--olive)}@media(max-width:720px){.plan h2{font-size:1.3rem}.wordmark{font-size:1.14rem}.hero h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
 .quiz{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap;padding:1rem 0 2rem}.quiz a{padding:.5rem 0;text-underline-offset:.24rem}#share{margin-top:0}#copyBoth{grid-column:1/-1}.pair>*{min-width:0}@media print{.quiz{display:none}}
 </style>
 </head>
@@ -78,9 +78,9 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <main class="wrap"><section class="hero" aria-labelledby="headline">
 <div><p class="eyebrow">免費晚餐時間計算機</p>
 <h1 id="headline">七點開飯，<br>幾點開始煮？</h1>
-<p class="lede">選好上桌時間，填入三道菜各需幾分鐘，就能看出哪道菜要先準備。改了開飯時間，整份時間表也會跟著調整。</p>
-<a id="appLink" class="cta" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhHantDinner&amp;mt=8">到 App Store 試用 Dinner, Together ↗</a>
-<p class="note">這個網頁免費使用，無須下載。iPhone 和 iPad 版目前為英文介面，建議搭配英文食譜使用。新用戶可以免費完成第一餐，練習模式不計入。之後可一次付費永久解鎖，無須訂閱。</p></div>
+<p class="lede">網頁版可免費倒推三道菜的開煮時間。Dinner, Together App 最多能同時安排四道菜，進度落後時還能調整後續步驟的時間。</p>
+<a id="appLink" class="cta" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhHantDinner&amp;mt=8">到 App Store 查看英文版 App ↗</a>
+<p class="note">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費，練習不限次數。之後可一次付費永久解鎖，無須訂閱。</p></div>
 <div class="plan"><h2>今晚煮什麼？</h2>
 <nav class="presets" aria-label="選擇範例菜單"><a id="tofu" href="?menu=tofu#kitchen">紅燒豆腐</a><a id="noodles" href="?menu=noodles#kitchen">三杯雞炒麵</a><a id="prawns" href="?menu=prawns#kitchen">蒜香茄汁蝦碌</a></nav>
 <div id="kitchen"><div id="controls" hidden><label class="pair serve">開飯時間 <input id="serve" type="time" value="19:00" required></label>
