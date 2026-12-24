@@ -39,7 +39,8 @@ h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8re
 <p class="fine">網頁版免費用，唔使下載。App 用英文介面，建議用英文食譜。</p>
 <section class="app"><h2>想每道餸都有自己嘅計時器？</h2>
 <p>新用戶第一餐免費，之後一次過付費就可以永久解鎖，唔使訂閱。</p>
-<a id="getApp" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhhkQuiz&amp;mt=8" rel="noreferrer">去 App Store 睇吓 Dinner, Together ↗</a></section>
+<a id="getApp" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhhkQuiz&amp;mt=8" rel="noreferrer">去 App Store 睇吓 Dinner, Together ↗</a>
+<p><a id="helpLink" href="zh-hant.html?menu=prawns&amp;src=hkQuiz#help">第一次用？睇中文操作步驟</a></p></section>
 <h2>考吓屋企人</h2>
 <nav class="links" aria-label="分享挑戰">
 <a rel="noopener noreferrer" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjosephdorseyc-boop.github.io%2Fdinner-together-site%2Fhk-dinner.html%3Fsrc%3DhkFB">Facebook</a>
@@ -51,6 +52,7 @@ h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8re
 const region='hk', page='https://josephdorseyc-boop.github.io/dinner-together-site/hk-dinner.html', source=new URLSearchParams(location.search).get('src');
 const code=['FB','TG','LINE','Copy','Editor','Launch'].map(s=>region+s).includes(source)?source:region+'Quiz';
 document.querySelector('.go').href='zh-hant.html?menu=prawns&src='+code+'#kitchen';
+document.querySelector('#helpLink').href=document.querySelector('.go').href.split('#')[0]+'#help';
 const storeLink=document.querySelector('#getApp'),appURL=new URL(storeLink.href);
 appURL.searchParams.set('ct','zh'+code);
 storeLink.href=appURL.href;
