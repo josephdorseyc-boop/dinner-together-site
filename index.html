@@ -102,6 +102,11 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       <p id="sharedInfo" class="note" hidden>The link includes your dish names, times and durations. Anyone with it can open their own copy.</p>
       <input id="manual" readonly hidden aria-label="Copy this schedule link">
       <p class="note">Include prep, cooking and resting in each total. This calculator assumes dishes can cook in parallel. Check for shared oven or burner conflicts.</p>
+      <div style="border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem">
+        <h3>What if dinner runs late?</h3>
+        <p>In the app, choose <strong>Try a dinner plan</strong> on Tonight before adding recipes. Start the sample dinner 10 minutes late and see what changes. Practice keeps your free first dinner available.</p>
+        <a class="cta" id="practiceApp" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=plannerPractice&amp;mt=8">Get Dinner, Together on the App Store ↗</a>
+      </div>
       <noscript>Enable JavaScript to edit this example.</noscript>
     </div>
   </section>
@@ -128,6 +133,7 @@ if(campaign){
   const storeURL=new URL(appCTA.href);
   storeURL.searchParams.set('ct',campaign);
   appCTA.href=storeURL.href;
+  document.querySelector('#practiceApp').href=storeURL.href;
 }
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
 const fields=[...controls.querySelectorAll('input')];
