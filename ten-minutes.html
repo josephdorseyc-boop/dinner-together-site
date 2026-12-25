@@ -148,7 +148,7 @@ function show(n) {
   const url = new URL(store.href)
   const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share',clip:'Clip'})[query.get('src')]
   const src = typeof channel==='string' ? channel : ''
-  url.searchParams.set('ct',data.ct+src+(delay?'Try':''))
+  url.searchParams.set('ct',src === 'Clip' ? 'roastClip' : data.ct+src+(delay?'Try':''))
   store.href = url.href
   share.textContent = data.share
   fallback.hidden = true
