@@ -81,7 +81,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <h1 id="headline">七點開飯，<br>幾點開始煮？</h1>
 <p class="lede">網頁版可免費倒推三道菜的開煮時間。Dinner, Together App 最多能同時安排四道菜，進度落後時還能調整後續步驟的時間。</p>
 <a id="appLink" class="cta" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhHantDinner&amp;mt=8">到 App Store 查看英文版 App ↗</a>
-<p class="note">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費，練習不限次數。之後可一次付費永久解鎖，無須訂閱。 <a href="#help">第一次使用？看中文步驟</a></p></div>
+<p class="note">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費，練習不限次數。之後可一次付費永久解鎖，無須訂閱。 <a id="openHelp" href="#help">第一次使用？看中文步驟</a></p></div>
 <div class="plan"><h2>今晚煮什麼？</h2>
 <nav class="presets" aria-label="選擇範例菜單"><a id="tofu" href="?menu=tofu#kitchen">紅燒豆腐</a><a id="noodles" href="?menu=noodles#kitchen">三杯雞炒麵</a><a id="prawns" href="?menu=prawns#kitchen">蒜香茄汁蝦碌</a></nav>
 <div id="kitchen"><div id="controls" hidden><label class="pair serve">開飯時間 <input id="serve" type="time" value="19:00" required></label>
@@ -100,7 +100,7 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <nav class="quiz" aria-label="晚餐時間小測驗"><strong>七點開飯，你會先煮哪一道？</strong> <a href="tw-dinner.html">台灣篇 · 炒青菜</a> <a href="hk-dinner.html">香港篇 · 煮蝦碌</a> <a href="tw-ten-minutes.html">晚 10 分鐘開飯，配菜怎麼排？</a> <a href="hk-ten-minutes.html" lang="zh-Hant-HK">遲 10 分鐘開飯，幾點煮蝦？</a></nav>
 <section class="features" aria-label="使用提示"><article><h3>今晚的靈感</h3><p>主菜食譜來自原作者，配菜和時間安排由我們示範。</p><a id="recipe" href="https://muxikitchen.pixnet.net/blog/posts/16021301250">慕曦a台味廚房 · 紅燒豆腐 ↗</a></article><article><h3>家人晚點到？</h3><p>還沒開火的話，把開飯時間從七點改到七點半，三道菜的開始時間就會一起延後半小時。</p></article><article><h3>分工更輕鬆</h3><p>把時間表貼到家庭群組，大家就知道誰先煮飯、誰最後炒青菜。</p></article></section>
 <section class="guide" id="help" aria-labelledby="help-title">
-<h2 id="help-title" style="line-height:1.3;font-size:clamp(1.45rem,4vw,2.1rem)">從練習到第一頓晚餐</h2>
+<h2 id="help-title" tabindex="-1" style="line-height:1.3;font-size:clamp(1.45rem,4vw,2.1rem)">從練習到第一頓晚餐</h2>
 <p>App 目前為英文介面。以下保留畫面上的英文按鈕名稱，方便對照操作。</p>
 <h3>先試排時間</h3>
 <p>還沒加入食譜時，在 <strong>Tonight</strong> 點選 <strong>Try a dinner plan</strong>。選擇範例餐點與 <strong>Serve at</strong>（開飯時間），也可以點選 <strong>Start 10 minutes late</strong> 試試延後十分鐘的效果。點 <strong>Done</strong> 離開。練習不會啟動計時器，也不會用掉免費體驗。</p>
@@ -140,15 +140,26 @@ if(key==='prawns'){
  document.querySelector('.lede').textContent='輸入三道餸各自要幾耐，就知道幾點要開始準備。屋企人遲半個鐘返？改一改開飯時間，成張時間表即刻更新。';
 }
 fields.slice(1).forEach((el,i)=>el.value=preset[i]);
-function loadPlan(){
+function readPlan(){
   if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
   try{
     const plan=JSON.parse(decodeURIComponent(location.hash.slice(6)));
     if(!Array.isArray(plan)||plan.length!==7||!plan.every(v=>typeof v==='string')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(plan[0]))return;
     if(![1,3,5].every(i=>plan[i].length<=40&&!/[\u0000-\u001f]/.test(plan[i])&&/^\d{1,4}$/.test(plan[i+1])&&+plan[i+1]>0&&+plan[i+1]<1440))return;
-    fields.forEach((f,i)=>f.value=plan[i]);
+    return plan;
   }catch{}
 }
+function loadPlan(){
+  const plan=readPlan();
+  if(plan)fields.forEach((f,i)=>f.value=plan[i]);
+}
+// The shared menu lives in the fragment. Visit the guide without replacing it.
+document.getElementById('openHelp').addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!readPlan())return;
+  event.preventDefault();
+  document.getElementById('help-title').focus({preventScroll:true});
+  document.getElementById('help').scrollIntoView();
+});
 function clock(minutes){
   const m=(minutes+1440)%1440;
   return (minutes<0?'前一天 ':'')+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
