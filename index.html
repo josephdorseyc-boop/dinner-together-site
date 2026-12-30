@@ -68,6 +68,9 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 .guide{border-top:1px solid var(--line);padding:2rem 0;max-width:47rem}
 .guide h3{margin:1.2rem 0 .3rem}
 .guide p{margin-bottom:.7rem}
+.guide summary{cursor:pointer;color:var(--tomato);padding:.5rem 0}
+.guide details{margin-bottom:.8rem}
+#demoNote{margin:0 0 .9rem}
 @media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
 </style>
 <link rel="icon" href="dinner-together-icon.png">
@@ -83,10 +86,11 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       <a class="cta" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=dinnerplanner&amp;mt=8">View on the App Store ↗</a>
       <p class="note">On iPhone and iPad, practice as often as you like and cook one dinner free. One payment unlocks future dinners. No subscription.</p>
       <p class="note"><a href="ten-minutes.html">Roast running late? Try a 10-minute delay →</a></p>
-      <p class="note"><a href="christmas-dinner.html">Hosting Christmas dinner? Try a 5 PM sample menu</a></p>
+      <p class="note"><a href="watch.html">Watch the 16-second example →</a></p>
     </div>
-    <div class="plan" aria-labelledby="sample">
+    <div class="plan" id="kitchen" aria-labelledby="sample">
       <h2 id="sample">Your cooking schedule</h2>
+      <p class="note" id="demoNote" hidden>This is an editable copy of the roast example. Changing the serving time moves every start time, including the roast.</p>
       <div id="controls" hidden>
         <label class="pair serve">Serve at <input id="serve" type="time" value="19:00" required></label>
         <div class="pair" aria-hidden="true"><strong>Dish</strong><strong>Minutes</strong></div>
@@ -102,9 +106,13 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
       <p id="sharedInfo" class="note" hidden>The link includes your dish names, times and durations. Anyone with it can open their own copy.</p>
       <input id="manual" readonly hidden aria-label="Copy this schedule link">
       <p class="note">Include prep, cooking and resting in each total. This calculator assumes dishes can cook in parallel. Check for shared oven or burner conflicts.</p>
-      <div class="guide" style="margin-top:1.25rem;padding:1rem 0 0">
+      <div class="guide" id="help" style="margin-top:1.25rem;padding:1rem 0 0">
         <h3>What if dinner runs late?</h3>
         <p>In the app, choose <strong>Try a dinner plan</strong> on Tonight before adding recipes. Start the sample dinner 10 minutes late and see what changes. Practice keeps your free first dinner available.</p>
+        <details>
+          <summary>Where can I check the one-time price?</summary>
+          <p>Open <strong>Recipes</strong> in the app and scroll to <strong>Unlock every dinner</strong> to see your local price. One purchase unlocks future dinners, recipe imports and cookbook sharing. If you already have full access, you don’t need to pay again.</p>
+        </details>
         <a class="cta" id="practiceApp" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=plannerPractice&amp;mt=8">Get Dinner, Together on the App Store ↗</a>
       </div>
       <noscript>Enable JavaScript to edit this example.</noscript>
@@ -124,11 +132,13 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
     <a class="badge" href="https://builtforduo.app/apps/dinner-together"><img src="https://builtforduo.app/badge/listed-light.svg" alt="Listed on Built for Duo" width="186" height="56"></a>
   </section>
 <p class="note"><a href="creators.html" id="embed">Add this timing calculator to your recipe blog</a></p></main>
-<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://www.facebook.com/profile.php?id=61597939376678" rel="noreferrer">Facebook</a><a href="watch.html">Timing videos</a></nav></footer>
+<footer><nav class="wrap" aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="https://www.facebook.com/profile.php?id=61597939376678" rel="noreferrer">Facebook</a><a href="christmas-dinner.html">Christmas dinner planner</a></nav></footer>
 <script>
 const appCTA=document.querySelector('a.cta');
-const source=new URLSearchParams(location.search).get('src');
-const campaign=source==='shared'?'sharedDinner':source==='fbLaunch'?'launchFB':'';
+const params=new URLSearchParams(location.search);
+const source=params.get('src');
+const fromDemo=/^roast(?:Clip|Delay(?:FB|TG|Line|Share)?(?:Try)?)$/.test(source||'');
+const campaign=fromDemo?source:source==='shared'?'sharedDinner':source==='fbLaunch'?'launchFB':'';
 if(campaign){
   const storeURL=new URL(appCTA.href);
   storeURL.searchParams.set('ct',campaign);
@@ -138,6 +148,13 @@ if(campaign){
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
 const fields=[...controls.querySelectorAll('input')];
 const share=document.querySelector('#share'),info=document.querySelector('#sharedInfo'),manual=document.querySelector('#manual');
+const delay=params.get('delay');
+if(fromDemo && ['0','10','20'].includes(delay) && !location.hash.startsWith('#plan=')){
+  // The roast has already started, so its total grows by the same delay.
+  const roast=['17:'+delay.padStart(2,'0'),'Roast',180+Number(delay),'Mashed potatoes',50,'Glazed carrots',25];
+  fields.forEach((field,i)=>field.value=roast[i]);
+  document.getElementById('demoNote').hidden=false;
+}
 function loadPlan(){
   if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
   try{
