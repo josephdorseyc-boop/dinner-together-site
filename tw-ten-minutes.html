@@ -78,6 +78,8 @@ input{width:100%;border:1px solid var(--line);padding:.4rem}
 .pitch{margin:.6rem 0 1rem}
 .get{background:var(--red);color:white;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:.85rem 1.3rem;text-align:center}
 .terms{font-size:.9rem;color:var(--muted);margin-top:.75rem;max-width:29rem}
+summary{cursor:pointer;color:var(--olive);font-weight:650;padding:.65rem 0;min-height:44px}
+.offer>.get{margin-top:.8rem}
 footer{border-top:1px solid var(--line)}
 nav{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center}
 nav a[aria-current]{color:var(--ink);text-decoration:none}
@@ -123,10 +125,12 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 <section class="offer" id="try" aria-labelledby="app-title">
 <h2 id="app-title">換成你家的拿手菜</h2>
 <p class="pitch">Dinner, Together 可依開飯時間倒推最多四道菜的步驟。試試練習模式，看看進度落後時怎麼調整，不會用掉免費的第一餐。</p>
+<p class="terms">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費。一次付費即可永久解鎖後續晚餐、匯入更多食譜及分享食譜集，無須訂閱。</p>
 <a id="get" class="get" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=twRiceDelay&amp;mt=8">到 App Store 查看英文版 App ↗</a>
-<p class="terms"><a id="instructions" href="zh-hant.html?menu=tofu#help">中文操作說明與一次付費方式</a></p>
+<details class="terms"><summary>在哪裡查看一次付費的價格？</summary>
+<p>在 App 開啟 <strong>Recipes</strong>，滑到底部，點選 <strong>Unlock every dinner</strong> 查看當地價格。已有完整使用權限就不用再付費。若要恢復先前購買的終身解鎖，請使用原購買的 Apple 帳號，點選 <strong>Restore Purchases</strong>。已解鎖時，購買選項可能不會顯示。</p></details>
+<p class="terms"><a id="instructions" href="zh-hant.html?menu=tofu#help">如何練習又不會用掉免費的第一餐</a></p>
 <p class="terms"><a href="tw-watch.html">看 16 秒示範影片 ↗</a></p>
-<p class="terms">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費，之後可一次付費永久解鎖，無須訂閱或註冊。</p>
 </section>
 </main>
 <footer><a href="zh-hant.html?menu=tofu">免費排時間 ↗</a><nav><a href="ten-minutes.html" lang="en">English</a> <a href="tw-ten-minutes.html" lang="zh-Hant-TW" aria-current="page">台灣</a> <a href="hk-ten-minutes.html" lang="zh-Hant-HK">香港</a></nav><a href="privacy.html">隱私權（英文）</a></footer>

@@ -78,6 +78,8 @@ input{width:100%;border:1px solid var(--line);padding:.4rem}
 .pitch{margin:.6rem 0 1rem}
 .get{background:var(--red);color:white;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:.85rem 1.3rem;text-align:center}
 .terms{font-size:.9rem;color:var(--muted);margin-top:.75rem;max-width:29rem}
+summary{cursor:pointer;color:var(--olive);font-weight:650;padding:.65rem 0;min-height:44px}
+.offer>.get{margin-top:.8rem}
 footer{border-top:1px solid var(--line)}
 nav{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center}
 nav a[aria-current]{color:var(--ink);text-decoration:none}
@@ -123,10 +125,12 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 <section class="offer" id="try" aria-labelledby="app-title">
 <h2 id="app-title">換成你屋企嘅拿手菜</h2>
 <p class="pitch">Dinner, Together 按開飯時間倒數，幫你排好最多四道餸嘅步驟。用練習模式試吓遲咗點調整，唔會用咗免費嗰餐。</p>
+<p class="terms">iPhone 同 iPad 版用英文介面，建議用英文食譜。第一餐免費。一次過付費就可以永久解鎖之後嘅晚餐、匯入更多食譜同分享食譜集，唔使訂閱。</p>
 <a id="get" class="get" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=hkRiceDelay&amp;mt=8">去 App Store 睇英文版 App ↗</a>
-<p class="terms"><a id="instructions" href="zh-hant.html?menu=prawns#help">睇中文操作步驟同一次過付費方式</a></p>
+<details class="terms"><summary>喺邊度睇一次過付費嘅價錢？</summary>
+<p>喺 App 入面開啟 <strong>Recipes</strong>，捲到最底，撳 <strong>Unlock every dinner</strong> 就睇到當地價錢。已經有完整使用權就唔使再畀錢。如果之前買過終身解鎖，請用返當時嘅 Apple 帳號，撳 <strong>Restore Purchases</strong> 恢復購買。已經解鎖嘅話，可能睇唔到購買選項。</p></details>
+<p class="terms"><a id="instructions" href="zh-hant.html?menu=prawns#help">點樣練習先唔會用咗免費嗰餐</a></p>
 <p class="terms"><a href="hk-watch.html">睇 16 秒示範短片 ↗</a></p>
-<p class="terms">iPhone 同 iPad 版用英文介面，建議用英文食譜。第一餐免費，之後一次過付費就可以永久解鎖，唔使訂閱或者開戶口。</p>
 </section>
 </main>
 <footer><a href="zh-hant.html?menu=prawns">免費排時間 ↗</a><nav><a href="ten-minutes.html" lang="en">English</a> <a href="tw-ten-minutes.html" lang="zh-Hant-TW">台灣</a> <a href="hk-ten-minutes.html" lang="zh-Hant-HK" aria-current="page">香港</a></nav><a href="privacy.html">私隱政策（英文）</a></footer>
