@@ -20,7 +20,7 @@ main{background:#fffdf9;border:1px solid #e4d9c4;border-radius:1.4rem;padding:cl
 small{font-weight:700;letter-spacing:.12em;color:#536840}h1{font:700 clamp(1.7rem,6vw,2.65rem)/1.24 Georgia,serif;margin:.6rem 0;color:#962f23}p{margin:.7rem 0 1rem}button,.links a,.go{background:#fffdf9;color:#445332;border:1px solid #a3a991;border-radius:.75rem;font:600 1rem/1.25 system-ui,sans-serif;padding:.8rem;text-align:center;text-decoration:none;cursor:pointer}
 .answers button{flex:1;padding:.8rem .2rem;font-size:1.15rem;font-variant-numeric:tabular-nums}button:hover,.links a:hover{background:#f5efde}button[aria-pressed=true],.go{background:#465439;color:white}
 .go{display:block;margin-top:1rem;background:#9f3426;border:0}.go:hover{background:#81281e}
-h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8rem 0}li{display:flex;align-items:center;gap:.85rem;padding:.55rem 0;border-top:1px solid #e6dfd2}time{color:#435639;font-weight:700;font-variant-numeric:tabular-nums}li span{flex:1}li em{font-style:normal;font-size:.85rem;color:#6b604b}
+h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8rem 0}li{display:flex;align-items:center;gap:.85rem;padding:.55rem 0;border-top:1px solid #e6dfd2}time{color:#435639;font-weight:700;font-variant-numeric:tabular-nums}li span{flex:1;overflow-wrap:anywhere}li em{font-style:normal;font-size:.85rem;color:#6b604b}
 #solution{color:#465439;font-weight:bold;margin-top:1rem}.fine,footer{font-size:.89rem;color:#635b4f}.links>*{flex:1;white-space:nowrap}.links a,.links button{padding:.8rem .45rem;font-size:.9rem}input{width:100%;font-size:1rem}a:focus-visible,button:focus-visible{outline:3px solid #b64a35;outline-offset:3px}
 .app{border-block:1px solid #e4d9c4;padding:.95rem 0 .55rem}.app h2{margin:0;font-size:1.1rem}.app p{margin:.3rem 0}.app a{display:inline-block;font-weight:700;padding:.6rem 0;color:#8f3024}footer{gap:1rem}
 
@@ -29,16 +29,17 @@ h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8re
 .serve{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin:1rem 0}.serve input{width:auto}.stack button{width:100%;margin-top:.6rem}[hidden]{display:none!important}
 </style></head>
 <body><header><a href="zh-hant.html">Dinner, Together</a><a href="tw-dinner.html">平日晚餐</a></header>
-<main><small>年夜飯　／　2 月 5 日（五）</small><h1>年夜飯六點半開飯，<br>每道菜幾點開始煮？</h1>
-<p>選好要煮的菜，改成你家的時間，就能看到每道菜的開始時間。</p>
+<main><small>年夜飯　／　2027 年 2 月 5 日（五）</small><h1>年夜飯六點半開飯，<br>每道菜幾點開始煮？</h1>
+<p>勾選要準備的菜，填入每道菜需要的時間，就能算出幾點該開始準備。</p>
 <label class="serve">開飯時間<input id="serve" type="time" value="18:30" required></label>
+<p class="fine" hidden id="broken" role="alert">這個連結無法開啟，請對方重新分享時間表，或自行填寫。</p>
 <div id="dishes"></div>
 <h2>年夜飯時間表</h2><ol id="plan" aria-live="polite"></ol>
 <div class="stack"><button id="late" aria-pressed="false">晚 30 分鐘開飯</button><button id="share">分享時間表</button></div>
 <input id="manual" readonly hidden aria-label="時間表連結">
-<p class="fine">分鐘數只是範例，請依食譜填入備料和烹調的總時間。這裡假設可以同時煮，請先確認爐口、蒸鍋和烤箱夠不夠用。</p>
-<p class="fine">分享的連結包含菜名和時間，收到連結的人都看得到。</p>
-<section class="app"><h2>煮到一半來不及？</h2>
+<p class="fine">分鐘數只是範例，請依食譜或包裝說明填入備料和烹調的總時間。這裡假設可以同時煮，請先確認爐口、蒸鍋和烤箱夠不夠用。</p>
+<p class="fine">連結只包含勾選的菜名、所需時間、開飯時間和延後的分鐘數。收到連結的人都看得到。</p>
+<section class="app"><h2>煮到一半，時間不夠了嗎？</h2>
 <p>Dinner, Together 可以安排最多四道菜，也能在延誤時調整時間。新用戶可免費煮第一餐。之後一次付費即可永久解鎖，無須訂閱。</p>
 <a rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhReunion&amp;mt=8">到 App Store 查看 Dinner, Together ↗</a>
 <p class="fine">App 為英文介面，建議使用英文食譜。</p></section>
@@ -46,30 +47,51 @@ h2{font-size:1rem;margin:1.3rem 0 .6rem}ol{list-style:none;padding:0;margin:.8re
 </main><footer><a href="./">English</a><a href="privacy.html">隱私權（英文）</a></footer>
 <script>
 const $=id=>document.getElementById(id);
-let dishes=[['佛跳牆',60,1],['紅燒獅子頭',90,1],['白菜滷',50,1],['清蒸魚',25,1],['長年菜',30,0],['煎年糕',15,0]],late=0;
-function ok(p){return Array.isArray(p)&&p.length===2&&/^([01]\d|2[0-3]):[0-5]\d$/.test(p[0])&&Array.isArray(p[1])&&p[1].length===6&&p[1].every(d=>Array.isArray(d)&&d.length===3&&typeof d[0]==='string'&&d[0].length<=20&&!/[\u0000-\u001f]/.test(d[0])&&Number.isInteger(d[1])&&d[1]>0&&d[1]<1440&&(d[2]===0||d[2]===1))}
-function load(){if(!location.hash.startsWith('#plan=')||location.hash.length>4000)return;try{const p=JSON.parse(decodeURIComponent(location.hash.slice(6)));if(ok(p)){$('serve').value=p[0];dishes=p[1];late=0}}catch{}}
+let dishes=[['佛跳牆（加熱）',60,1],['紅燒獅子頭',90,1],['白菜滷',50,1],['清蒸魚',25,1],['長年菜',30,0],['煎年糕',15,0]],late=0;
+function ok(p){return Array.isArray(p)&&(p.length===2||(p.length===3&&p[2]===30))&&typeof p[0]==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(p[0])&&Array.isArray(p[1])&&p[1].length===6&&p[1].every(d=>Array.isArray(d)&&d.length===3&&typeof d[0]==='string'&&d[0].length<=20&&!/[\u0000-\u001f]/.test(d[0])&&(
+  (d[0]===''&&d[1]===null&&d[2]===0)||
+  (Number.isInteger(d[1])&&d[1]>0&&d[1]<1440&&(d[2]===0||d[2]===1))
+))&&p[1].some(d=>d[2]===1)}
+function load(){
+  if(!location.hash)return;
+  try{
+    if(location.hash.startsWith('#plan=')&&location.hash.length<=4000){
+      const p=JSON.parse(decodeURIComponent(location.hash.slice(6)));
+      if(ok(p)){$('serve').value=p[0];dishes=p[1];late=p[2]||0;return}
+    }
+  }catch{}
+  if(location.hash.startsWith('#plan=')){
+    $('serve').value='';late=0;dishes=dishes.map(()=>['',null,0]);
+    $('broken').hidden=false;
+  }
+}
 function fields(){$('dishes').replaceChildren(...dishes.map((d,i)=>{
   const row=document.createElement('div'),c=document.createElement('input'),n=document.createElement('input'),m=document.createElement('input');row.className='dish';
-  c.type='checkbox';c.checked=!!d[2];c.setAttribute('aria-label','要煮第 '+(i+1)+' 道菜');c.onchange=()=>{d[2]=+c.checked;draw()};
-  n.type='text';n.maxLength=20;n.value=d[0];n.setAttribute('aria-label','第 '+(i+1)+' 道菜名');n.oninput=()=>{d[0]=n.value;draw()};
-  m.type='number';m.inputMode='numeric';m.min=1;m.max=1439;m.value=d[1];m.setAttribute('aria-label','第 '+(i+1)+' 道菜的分鐘數');m.oninput=()=>{d[1]=m.valueAsNumber;draw()};
+  c.type='checkbox';c.checked=!!d[2];c.setAttribute('aria-label','勾選第 '+(i+1)+' 道菜');c.onchange=()=>{d[2]=+c.checked;draw()};
+  n.type='text';n.maxLength=20;n.value=d[0];n.setAttribute('aria-label','第 '+(i+1)+' 道菜的名稱');n.oninput=()=>{d[0]=n.value;draw()};
+  m.type='number';m.inputMode='numeric';m.min=1;m.max=1439;m.value=d[1]??'';m.setAttribute('aria-label','第 '+(i+1)+' 道菜的分鐘數');m.oninput=()=>{d[1]=m.valueAsNumber;draw()};
   row.append(c,n,m,'分');return row}))}
 const clock=m=>{const t=(m+2880)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+let revision=0;
 function draw(){
+  revision++;$('manual').value='';
   const s=$('serve').value,on=dishes.filter(d=>d[2]);$('share').hidden=$('late').hidden=true;$('manual').hidden=true;$('share').textContent='分享時間表';
   if(!s||!on.length||on.some(d=>!Number.isInteger(d[1])||d[1]<1||d[1]>1439)){$('plan').textContent='請選擇開飯時間和至少一道菜，並填入 1 到 1,439 分鐘。';return}
   const [h,m]=s.split(':').map(Number),end=h*60+m+late;
-  const rows=on.map(d=>[end-d[1],'開始做'+(d[0].trim()||'這道菜'),d[1]+' 分鐘']).sort((a,b)=>a[0]-b[0]);rows.push([end,'開飯','']);
-  $('plan').replaceChildren(...rows.map(r=>{const li=document.createElement('li'),t=document.createElement('time'),x=document.createElement('span'),e=document.createElement('em');t.textContent=(r[0]<0?'前一天 ':'')+clock(r[0]);x.textContent=r[1];e.textContent=r[2];li.append(t,x,e);return li}));
+  const rows=on.map(d=>[end-d[1],'開始準備'+(d[0].trim()||'這道菜'),d[1]+' 分鐘']).sort((a,b)=>a[0]-b[0]);rows.push([end,'開飯','']);
+  $('plan').replaceChildren(...rows.map(r=>{const li=document.createElement('li'),t=document.createElement('time'),x=document.createElement('span'),e=document.createElement('em');t.textContent=(r[0]<0?'前一天 ':r[0]>=1440?'隔天 ':'')+clock(r[0]);x.textContent=r[1];e.textContent=r[2];li.append(t,x,e);return li}));
   $('late').setAttribute('aria-pressed',String(!!late));$('late').textContent=late?'恢復原本時間':'晚 30 分鐘開飯';$('share').hidden=$('late').hidden=false;
 }
 $('late').onclick=()=>{late=late?0:30;draw()};
 $('serve').oninput=()=>{late=0;draw()};
 $('share').onclick=async()=>{
-  const [h,m]=$('serve').value.split(':').map(Number),url='https://josephdorseyc-boop.github.io/dinner-together-site/tw-reunion.html#plan='+encodeURIComponent(JSON.stringify([clock(h*60+m+late),dishes]));
-  try{if(navigator.share){await navigator.share({title:'年夜飯時間表',url});return}await navigator.clipboard.writeText(url);$('share').textContent='已複製連結'}
-  catch(e){if(e.name==='AbortError')return;$('manual').value=url;$('manual').hidden=false;$('manual').select()}
+  // Keep the original date boundary and never include an unchecked dish.
+  const token=revision,plan=[$('serve').value,dishes.map(d=>d[2]?d:['',null,0])];
+  if(late)plan.push(late);
+  if(!ok(plan))return;
+  const url='https://josephdorseyc-boop.github.io/dinner-together-site/tw-reunion.html#plan='+encodeURIComponent(JSON.stringify(plan));
+  try{if(navigator.share){await navigator.share({title:'年夜飯時間表',url});return}await navigator.clipboard.writeText(url);if(token===revision)$('share').textContent='已複製連結'}
+  catch(e){if(e.name==='AbortError'||token!==revision)return;$('manual').value=url;$('manual').hidden=false;$('manual').select()}
 };
-addEventListener('hashchange',()=>{load();fields();draw()});load();fields();draw();
+addEventListener('hashchange',()=>location.reload());load();fields();draw();
 </script></body></html>
