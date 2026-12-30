@@ -116,6 +116,10 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 const controls=document.querySelector('#controls'), serve=document.querySelector('#serve'), list=document.querySelector('#schedule'), copyBtn=document.querySelector('#copy');
 const fields=[...controls.querySelectorAll('input')];
 const share=document.querySelector('#share'),info=document.querySelector('#sharedInfo'),manual=document.querySelector('#manual');
+function planValues(){
+  // A valid entry like 45.0 must also pass the whole-minute link reader.
+  return fields.map((f,i)=>i && i%2===0 ? String(f.valueAsNumber) : f.value);
+}
 function loadPlan(){
   if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
   try{
@@ -156,16 +160,16 @@ function render(){
   }
   copyBtn.hidden=!navigator.clipboard;
   share.hidden=info.hidden=false;
-  const hash='#plan='+encodeURIComponent(JSON.stringify(fields.map((f,i)=>i&&i%2===0?String(f.valueAsNumber):f.value)));
+  const hash='#plan='+encodeURIComponent(JSON.stringify(planValues()));
   const url='https://josephdorseyc-boop.github.io/dinner-together-site/creators.html?embed=1'+hash;
   byId('publish').hidden=byId('edit').hidden=false;
-  byId('edit').href='https://josephdorseyc-boop.github.io/dinner-together-site/'+hash;
+  byId('edit').href='https://josephdorseyc-boop.github.io/dinner-together-site/?src=recipewidgets'+hash;
   byId('preview').href=url;
   byId('getLink').onclick=()=>sendCopy(url,'Menu link copied');
   byId('getCode').onclick=()=>sendCopy('<iframe title="Dinner timing calculator" src="'+url+'" width="100%" height="570" loading="lazy" style="border:0" referrerpolicy="no-referrer"></iframe>','Embed code copied');
 }
 share.onclick=async()=>{
-  const url='https://josephdorseyc-boop.github.io/dinner-together-site/creators.html?embed=1'+'#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  const url='https://josephdorseyc-boop.github.io/dinner-together-site/creators.html?embed=1'+'#plan='+encodeURIComponent(JSON.stringify(planValues()));
   try{
     if(navigator.share){await navigator.share({title:'Dinner, Together',text:'Here’s our dinner schedule',url});return;}
     await navigator.clipboard.writeText(url);

@@ -69,8 +69,17 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 .guide h3{margin:1.2rem 0 .3rem}
 .guide p{margin-bottom:.7rem}
 @media print{header,.features,.duo,footer,.cta,.guide,button,#controls,.hero>div:first-child,.plan .note{display:none!important}.hero{display:block}.plan{box-shadow:none}}
-.lang{margin-left:auto;font:600 .9rem system-ui}h1{font-size:clamp(2.05rem,5.2vw,4rem);letter-spacing:0;line-height:1.23;text-wrap:balance}.lede,.note,.features p{line-height:1.75}.plan h2{font-size:1.5rem;margin-bottom:.8rem}.plan .note{line-height:1.55}.plan li{grid-template-columns:5.6rem minmax(0,1fr)}.plan button{min-height:44px}.presets{display:flex;gap:.4rem;margin:0 0 1rem;flex-wrap:wrap}.presets a{font-size:.94rem;padding:.48rem .72rem;border-radius:2rem;background:#f4eedf;text-decoration:none;color:#484320}.presets a[aria-current]{background:var(--olive);color:white}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}#share{color:white;background:var(--olive)}#recipe{display:block;margin:.5rem 0 1rem}#share[hidden],#copy[hidden]{display:none}input{font-size:1rem}.hero>*{min-width:0}.plan{min-width:0}.note a{color:var(--olive)}@media(max-width:720px){.plan h2{font-size:1.3rem}.wordmark{font-size:1.14rem}.hero h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+.lang{margin-left:auto;font:600 .9rem system-ui}h1{font-size:clamp(2.05rem,5.2vw,4rem);letter-spacing:0;line-height:1.23;text-wrap:balance}.lede,.note,.features p{line-height:1.75}.plan h2{font-size:1.5rem;margin-bottom:.8rem}.plan .note{line-height:1.55}.plan li{grid-template-columns:5.6rem minmax(0,1fr)}.plan button{min-height:44px}.presets{display:flex;gap:.4rem;margin:0 0 1rem;flex-wrap:wrap}.presets a{font-size:.94rem;padding:.48rem .72rem;border-radius:2rem;background:#f4eedf;text-decoration:none;color:#484320}.presets a[aria-current]{background:var(--olive);color:white}.tools{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}#share{color:white;background:var(--olive)}#recipe:not([hidden]){display:block;margin:.5rem 0 1rem}#share[hidden],#copy[hidden]{display:none}input{font-size:1rem}.hero>*{min-width:0}.plan{min-width:0}.note a{color:var(--olive)}@media(max-width:720px){.plan h2{font-size:1.3rem}.wordmark{font-size:1.14rem}.hero h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
 #demoNote{margin:0 0 .9rem}.quiz{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap;padding:1rem 0 2rem}.quiz a{padding:.5rem 0;text-underline-offset:.24rem}#share{margin-top:0}#copyBoth{grid-column:1/-1}.pair>*{min-width:0}@media print{.quiz{display:none}}
+#keepDinner{border-top:1px solid var(--line);padding-top:.9rem;margin:.9rem 0}
+#keepDinner button{min-height:44px}
+#keepDinner button:disabled{color:var(--muted);cursor:default;background:var(--cream)}
+#openDinner{background:var(--olive);color:white;margin-bottom:.5rem}
+#forgetDinner{border:none;background:none;text-decoration:underline;font-size:.9rem}
+#dinnerStatus:empty{margin:0}
+#nextDinner{padding:.8rem;border-radius:.75rem;background:var(--cream);overflow-wrap:anywhere}
+#nextDinner a{display:block;font-weight:650;margin-top:.5rem}
+@media print{#keepDinner,#openDinner{display:none}}
 </style>
 <link rel="icon" href="dinner-together-icon.png">
 </head>
@@ -85,7 +94,8 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <div class="plan"><h2>今晚煮什麼？</h2>
 <nav class="presets" aria-label="選擇範例菜單"><a id="tofu" href="?menu=tofu#kitchen">紅燒豆腐</a><a id="noodles" href="?menu=noodles#kitchen">三杯雞炒麵</a><a id="prawns" href="?menu=prawns#kitchen">蒜香茄汁蝦碌</a></nav>
 <div id="kitchen"><p id="demoNote" class="note" hidden>這是示範時間表的副本，菜名和時間都可以修改。更改開飯時間後，連白飯的開始時間也會一起調整。</p>
-<div id="controls" hidden><label class="pair serve">開飯時間 <input id="serve" type="time" value="19:00" required></label>
+<button id="openDinner" hidden>開啟已儲存的晚餐</button>
+      <div id="controls" hidden><label class="pair serve">開飯時間 <input id="serve" type="time" value="19:00" required></label>
         <div class="pair" aria-hidden="true"><strong>菜名</strong><strong>總分鐘數</strong></div>
         <div class="pair"><input aria-label="第 1 道菜" maxlength="40" value="紅燒豆腐"><input aria-label="第 1 道菜的總分鐘數" type="number" inputmode="numeric" min="1" max="1439" required value="25"></div>
 <div class="pair"><input aria-label="第 2 道菜" maxlength="40" value="白飯"><input aria-label="第 2 道菜的總分鐘數" type="number" inputmode="numeric" min="1" max="1439" required value="45"></div>
@@ -96,6 +106,14 @@ h1{font-size:clamp(2.55rem,6.7vw,5.4rem)}
 <div class="tools"><button id="copy" hidden>複製時間表</button><button id="share" hidden>分享時間表</button><button id="copyBoth" hidden>複製時間表和連結</button></div>
 <p class="note" id="sharedInfo" hidden>分享連結包含菜名、所需時間和開飯時間。收到連結的人可以自行修改副本。</p>
 <input id="manual" readonly hidden aria-label="複製時間表連結">
+<div id="keepDinner" hidden>
+  <button id="saveDinner" aria-describedby="saveNote"></button>
+  <p class="note" id="saveNote">這個瀏覽器可保留一餐的菜名與時間。使用同一瀏覽器設定檔的人都可以開啟，資料不會同步到 App。</p>
+  <button id="forgetDinner" hidden>刪除已儲存的副本</button>
+  <p class="note" id="dinnerStatus" role="status"></p>
+  <p class="note" id="nextDinner" hidden>第一次使用英文版 App？請從 <strong>Tonight → Add your first recipe</strong> 加入食譜。已有食譜？在 <strong>Recipes</strong> 選擇食譜，點選 <strong>Cook this for dinner</strong>。新使用者第一餐免費，之後可一次付費永久解鎖。
+    <a rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=zhSavedDinner&amp;mt=8">到 App Store 查看 Dinner, Together ↗</a></p>
+</div>
 <p class="note">範例時間僅供排程，請把備料、烹煮和靜置時間都算進去。這份時間表假設三道菜可以同時進行，請先確認爐口與鍋具是否足夠，並依食譜確認熟度。</p>
 <noscript>請開啟 JavaScript 以計算時間。</noscript></div></section>
 <nav class="quiz" aria-label="晚餐時間小測驗"><strong>七點開飯，你會先煮哪一道？</strong> <a href="tw-dinner.html">台灣篇 · 炒青菜</a> <a href="hk-dinner.html">香港篇 · 煮蝦碌</a> <a href="tw-ten-minutes.html">晚 10 分鐘開飯，配菜怎麼排？</a> <a href="hk-ten-minutes.html" lang="zh-Hant-HK">遲 10 分鐘開飯，幾點煮蝦？</a></nav>
@@ -136,20 +154,47 @@ if(tag){
  document.querySelector('#helpAppLink').href=appUrl.href;
  document.querySelectorAll('.presets a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('src',tag);a.href=u.href});
 }
-document.getElementById(key).setAttribute('aria-current','page');
 const original=document.getElementById('recipe');
-original.href=preset[7];original.textContent=preset[6]+' · '+preset[0]+' ↗';
+function menuForDish(){
+  return Object.keys(menus).find(name=>menus[name][0]===fields[1].value.trim());
+}
+function updateCredit(){
+  const match=menuForDish();
+  Object.keys(menus).forEach(name=>{
+    const link=document.getElementById(name);
+    if(name===match)link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  });
+  original.hidden=!match;
+  original.previousElementSibling.textContent=match?'主菜食譜來自原作者，配菜和時間安排由我們示範。':'選擇上方的範例菜單，就能查看主菜的原始食譜。';
+  if(match){
+    const menu=menus[match];
+    original.href=menu[7];
+    original.textContent=menu[6]+' · '+menu[0]+' ↗';
+  }else{
+    original.removeAttribute('href');
+    original.textContent='';
+  }
+}
 if(key==='prawns'){
  document.querySelector('h1').textContent='今晚七點開飯，幾點開始煮餸？';
  document.querySelector('.lede').textContent='輸入三道餸各自要幾耐，就知道幾點要開始準備。屋企人遲半個鐘返？改一改開飯時間，成張時間表即刻更新。';
 }
 fields.slice(1).forEach((el,i)=>el.value=preset[i]);
+function planValues(){
+  // A valid entry like 45.0 must also pass the whole-minute link reader.
+  return fields.map((f,i)=>i && i%2===0 ? String(f.valueAsNumber) : f.value);
+}
+function validPlan(plan){
+  if(!Array.isArray(plan)||plan.length!==7||!plan.every(v=>typeof v==='string')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(plan[0]))return false;
+  if(![1,3,5].every(i=>plan[i].length<=40&&!/[\u0000-\u001f]/.test(plan[i])&&/^\d{1,4}$/.test(plan[i+1])&&+plan[i+1]>0&&+plan[i+1]<1440))return false;
+  return true;
+}
 function readPlan(){
   if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
   try{
     const plan=JSON.parse(decodeURIComponent(location.hash.slice(6)));
-    if(!Array.isArray(plan)||plan.length!==7||!plan.every(v=>typeof v==='string')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(plan[0]))return;
-    if(![1,3,5].every(i=>plan[i].length<=40&&!/[\u0000-\u001f]/.test(plan[i])&&/^\d{1,4}$/.test(plan[i+1])&&+plan[i+1]>0&&+plan[i+1]<1440))return;
+    if(!validPlan(plan))return;
     return plan;
   }catch{}
 }
@@ -169,6 +214,7 @@ function clock(minutes){
   return (minutes<0?'前一天 ':'')+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 }
 function render(){
+  updateCredit();
   copyBoth.hidden=true;copyBoth.textContent='複製時間表和連結';
   copyBtn.textContent='複製時間表';
   copyBtn.hidden=true;
@@ -191,7 +237,8 @@ function render(){
   share.hidden=info.hidden=copyBoth.hidden=false;
 }
 function planURL(){
-  return location.href.split('#')[0].split('?')[0]+'?menu='+key+'&src=shared#plan='+encodeURIComponent(JSON.stringify(fields.map(f=>f.value)));
+  const match=menuForDish();
+  return location.href.split('#')[0].split('?')[0]+'?'+(match?'menu='+match+'&':'')+'src=shared#plan='+encodeURIComponent(JSON.stringify(planValues()));
 }
 copyBoth.onclick=async()=>{
  const text=[...list.children].map(li=>li.firstChild.textContent+' — '+li.lastChild.textContent).join('\n')+'\nDinner, Together · '+planURL();
@@ -230,5 +277,6 @@ copyBtn.onclick=async()=>{
 };
 render();
 </script>
+<script src="saved-dinner.js"></script>
 </body>
 </html>
