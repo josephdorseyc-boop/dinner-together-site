@@ -103,7 +103,7 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 </section>
 <section class="schedule" aria-label="試吓改開飯時間">
 <fieldset id="controls" hidden><legend>煲飯要多幾耐？</legend>
-<div class="choices"><button type="button" value="0" aria-pressed="false">準時</button><button type="button" value="10" aria-pressed="false">+10 分鐘</button><button type="button" value="20" aria-pressed="false">+20 分鐘</button></div>
+<div class="choices"><button type="button" value="0" aria-pressed="false">準時</button><button type="button" value="10" aria-pressed="true">+10 分鐘</button><button type="button" value="20" aria-pressed="false">+20 分鐘</button></div>
 </fieldset>
 <table>
 <thead><tr><th scope="col">晚餐時間表</th><th scope="col">原先</th><th scope="col">而家</th></tr></thead>
@@ -141,7 +141,7 @@ const fallback = document.getElementById('manual')
 const edit = document.getElementById('edit')
 const instructions = document.getElementById('instructions')
 let delay = 0
-function show(n) {
+function show(n, selectedByUser = false) {
   delay = [0,10,20].includes(n) ? n : 0
   buttons.forEach(b => b.setAttribute('aria-pressed',String(Number(b.value)===delay)))
   rows.forEach((tr,i) => {
@@ -154,7 +154,7 @@ function show(n) {
   const url = new URL(store.href)
   const channel = ({fb:'FB',tg:'TG',line:'Line',share:'Share',clip:'Clip'})[query.get('src')]
   const src = typeof channel==='string' ? channel : ''
-  url.searchParams.set('ct',src === 'Clip' ? 'hkRiceClip' : data.ct+src+(delay?'Try':''))
+  url.searchParams.set('ct',src === 'Clip' ? 'hkRiceClip' : data.ct+src+(selectedByUser && delay ? 'Try' : ''))
   store.href = url.href
   // Only the preset delay and the existing campaign travel to the planner.
   const planner = new URL(edit.href)
@@ -167,8 +167,9 @@ function show(n) {
   share.textContent = data.share
   fallback.hidden = true
 }
-buttons.forEach(b => b.addEventListener('click',()=>show(Number(b.value))))
-show(Number(query.get('min')))
+buttons.forEach(b => b.addEventListener('click',()=>show(Number(b.value), true)))
+// Match the static example on arrival. A preset in a link is not a user selection.
+show(Number(query.get('min') ?? '10'))
 document.getElementById('controls').hidden=false
 share.hidden=false
 share.addEventListener('click',async()=>{
