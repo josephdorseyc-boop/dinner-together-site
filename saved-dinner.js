@@ -205,6 +205,26 @@
     }
   }
 
+  // Keep private plans out of links until the host opts in.
+  if (!zh && /\/(?:index\.html)?$/.test(location.pathname)) {
+    const invite = make('a', 'Make a dinner invitation for guests ↗');
+    invite.href = 'guests.html';
+    invite.target = '_blank';
+    invite.rel = 'noopener noreferrer';
+    invite.style.cssText = 'display:block;margin-bottom:.75rem;font-weight:600';
+    invite.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!valid()) { controls.querySelector(':invalid')?.reportValidity(); return; }
+      if (!confirm('Open a draft invitation in a new tab with the three dish names and serving time? The link may appear in browser history. Check the date before sharing.')) return;
+      const draft = [serve.value, fields[1].value, fields[3].value, fields[5].value];
+      const url = new URL('guests.html', location.href);
+      url.hash = 'draft=' + encodeURIComponent(JSON.stringify(draft));
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    });
+    helper.after(invite);
+  }
+
   let generation = 0;
   function update() {
     generation++;

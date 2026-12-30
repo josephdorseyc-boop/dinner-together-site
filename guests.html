@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You’re invited to dinner | Dinner, Together</title>
+<meta name="description" content="Share tonight’s menu and a countdown to dinner with your guests. Free, no account.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf6ed">
+<meta property="og:title" content="You’re invited to dinner">
+<meta property="og:description" content="Open for the menu and a countdown to dinner.">
+<style>
+:root{color-scheme:light;--cream:#faf6ed;--paper:#fffdf8;--ink:#302b25;--muted:#655d52;--tomato:#9f3426;--olive:#465439;--line:#e6dfd2}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main,footer{width:min(100% - 2rem,34rem);margin-inline:auto}
+main{padding-block:1.5rem 2rem}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.08;margin:0 0 .6rem;overflow-wrap:anywhere}
+h1{font-size:clamp(2.4rem,11vw,3.6rem)}h2{font-size:1.8rem}
+a{color:var(--tomato)}:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.brand{font:1.1rem Georgia,serif;color:var(--olive);margin:0 0 2rem}
+.when{font-size:1.2rem;margin:0 0 1.5rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1.2rem;padding:1.25rem;margin-bottom:1.25rem}
+#count{font:clamp(2.2rem,11vw,3.2rem)/1.1 Georgia,serif;color:var(--tomato);font-variant-numeric:tabular-nums}
+.menu{list-style:none;margin:0;padding:0;font:1.3rem/1.35 Georgia,serif}
+.menu li{padding:.7rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.menu li:first-child{border:0}
+label{display:block;font-weight:650;margin-bottom:.9rem}
+input,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #ab9f8d;border-radius:.5rem;padding:.6rem;margin-top:.25rem}
+button,.cta{display:block;width:100%;min-height:3rem;font:inherit;font-weight:700;text-align:center;border-radius:.7rem;padding:.7rem 1rem;cursor:pointer;text-decoration:none;margin-bottom:.6rem;border:1px solid var(--olive);background:var(--paper);color:var(--olive)}
+.cta,button.main{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.note{color:var(--muted);font-size:.9rem;margin:.5rem 0}
+footer{border-top:1px solid var(--line);padding-block:1rem 2rem}footer a{margin-right:1rem}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Dinner, Together</p>
+<section id="invite" hidden>
+  <button id="edit" hidden>Back to editing</button>
+  <h1 id="title" tabindex="-1"></h1>
+  <p class="when" id="when"></p>
+  <div class="card"><div id="count" role="timer"></div><p class="note" id="countNote"></p></div>
+  <div class="card"><h2>On the menu</h2><ul class="menu" id="menu"></ul></div>
+  <button id="calendar">Download calendar event (.ics)</button>
+  <p id="calendarNote" class="note">Shown in your local time. The calendar file includes the menu and reserves two hours. You can adjust it in your calendar.</p>
+  <div class="card"><h2>Hosting next time?</h2>
+    <p>Dinner, Together tells you when to start each dish so they’re ready at the same time. Cook one dinner free on iPhone or iPad.</p>
+    <a class="cta" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=guestPage&amp;mt=8">View on the App Store ↗</a>
+    <button id="mine">Make your own invitation</button>
+    <p class="note">After your free dinner, one payment unlocks future dinners. No subscription.</p></div>
+</section>
+<form id="make" autocomplete="off" hidden>
+  <h1>Tell them what’s cooking.</h1>
+  <p>Send guests the menu and a countdown to dinner. Free, with no account.</p>
+  <div class="card">
+    <label>Dinner name<input id="fTitle" maxlength="60" required value="Dinner at our place"></label>
+    <label>When do you eat?<input id="fWhen" type="datetime-local" aria-describedby="zone" required></label>
+    <p id="zone" class="note"></p>
+    <label>Menu, one dish per line<textarea id="fMenu" rows="5" maxlength="500" required placeholder="Roast chicken&#10;Mashed potatoes&#10;Glazed carrots"></textarea></label>
+    <p class="note" id="privacy">Anyone with the link can see the dinner name, date, time and menu. Links can appear in browser history. Leave out names and addresses you want to keep private. Later edits won’t update a link already sent.</p>
+    <button class="main" type="submit" id="share" aria-describedby="privacy">Share with guests</button>
+    <button type="button" id="preview">Preview</button>
+    <input id="manual" readonly hidden aria-label="Copy this invitation link">
+    <p class="note" id="status" role="status"></p>
+    <p class="note">Preview stays on this page. Nothing is sent automatically.</p>
+  </div>
+</form>
+<noscript>Turn on JavaScript to see this invitation.</noscript>
+</main>
+<footer><a href="./">Dinner planner</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+let dinner=null;
+// [name, serving time in minutes since 1970 UTC, ...dishes]
+function valid(d){
+  return Array.isArray(d)&&d.length>=3&&d.length<=14&&typeof d[0]==='string'&&d[0].trim()&&d[0].length<=60
+    &&Number.isInteger(d[1])&&d[1]>25e6&&d[1]<7e7
+    &&d.slice(2).every(x=>typeof x==='string'&&x.trim()&&x.length<=60)
+    &&d.slice(2).join('\n').length<=500
+    &&![d[0],...d.slice(2)].some(x=>/[\u0000-\u001f]/.test(x));
+}
+function read(){
+  if(!location.hash.startsWith('#dinner=')||location.hash.length>9000)return null;
+  try{const d=JSON.parse(decodeURIComponent(location.hash.slice(8)));return valid(d)?d:null}catch{return null}
+}
+function localInput(date){return new Date(date-date.getTimezoneOffset()*6e4).toISOString().slice(0,16)}
+function tick(){
+  if(!dinner)return;
+  const left=dinner[1]-Math.floor(Date.now()/6e4);
+  if(left>0){
+    const d=Math.floor(left/1440),h=Math.floor(left%1440/60),m=left%60;
+    $('count').textContent=[d&&d+(d===1?' day':' days'),h&&h+' hr',!d&&m&&m+' min'].filter(Boolean).join(' ');
+    $('countNote').textContent='until dinner';
+  }else{
+    $('count').textContent=left>-180?'Dinner time':'Thanks for coming';
+    $('countNote').textContent=left>-180?'Come to the table.':'This dinner has finished.';
+  }
+  $('calendar').hidden=$('calendarNote').hidden=left<=0;
+}
+function show(data,preview=false){
+  dinner=data;
+  $('edit').hidden=!preview;
+  $('mine').hidden=preview;
+  $('invite').hidden=!dinner;$('make').hidden=!!dinner;
+  if(!dinner)return;
+  $('title').textContent=dinner[0];
+  $('when').textContent=new Date(dinner[1]*6e4).toLocaleString([],{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  $('menu').replaceChildren(...dinner.slice(2).map(x=>{const li=document.createElement('li');li.textContent=x;return li}));
+  tick();
+}
+let revision=0;
+function clearShare(){
+  revision++;
+  $('manual').hidden=true;
+  $('status').textContent=$('manual').value='';
+}
+function build(){
+  clearShare();
+  if(!$('make').reportValidity())return null;
+  const dishes=$('fMenu').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const date=new Date($('fWhen').value);
+  if(!Number.isFinite(+date)||localInput(date)!==$('fWhen').value){
+    $('status').textContent='Choose a valid local time. Check the daylight saving change.';
+    return null;
+  }
+  if(+date<=Date.now()){
+    $('status').textContent='Choose a dinner time in the future.';
+    return null;
+  }
+  const d=[$('fTitle').value.trim(),+date/60000,...dishes];
+  if(!valid(d)){
+    $('status').textContent='Add a name, a time and 1 to 12 dishes of up to 60 characters each.';
+    return null;
+  }
+  return d;
+}
+if(!navigator.share)$('share').textContent='Copy invitation link';
+$('make').oninput=clearShare;
+$('make').onsubmit=async e=>{
+  e.preventDefault();
+  const d=build();
+  if(!d)return;
+  const token=revision;
+  const url=location.href.split('#')[0].split('?')[0]+'#dinner='+encodeURIComponent(JSON.stringify(d));
+  try{
+    if(navigator.share)await navigator.share({title:d[0],url});
+    else{
+      await navigator.clipboard.writeText(url);
+      if(token===revision)$('status').textContent='Invitation link copied.';
+    }
+  }catch(err){
+    if(err.name==='AbortError'||token!==revision)return;
+    $('status').textContent='Select and copy this invitation link.';
+    $('manual').value=url;$('manual').hidden=false;$('manual').select();
+  }
+};
+// Back works without storing the invitation in the URL or history state.
+let previewData;
+$('preview').onclick=()=>{
+  const d=build();if(!d)return;
+  previewData=d;
+  history.pushState({preview:true},'');
+  show(d,true);
+  $('edit').focus();scrollTo(0,0);
+};
+$('edit').onclick=()=>history.back();
+$('mine').onclick=()=>{location.hash='';scrollTo(0,0)};
+function fold(line){
+  let value='',width=0;
+  const encoder=new TextEncoder();
+  for(const char of line){
+    const size=encoder.encode(char).length;
+    if(width+size>75){value+='\r\n ';width=1}
+    value+=char;width+=size;
+  }
+  return value;
+}
+$('calendar').onclick=()=>{
+  if(!dinner||dinner[1]*60000<=Date.now())return;
+  const stamp=m=>new Date(m*6e4).toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const esc=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\r\n?|\n/g,'\\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dinner Together//Guests//EN','BEGIN:VEVENT',
+    'UID:'+crypto.randomUUID()+'@dinner-together',
+    'DTSTAMP:'+stamp(Math.floor(Date.now()/6e4)),'DTSTART:'+stamp(dinner[1]),'DTEND:'+stamp(dinner[1]+120),
+    'SUMMARY:'+esc(dinner[0]),'DESCRIPTION:'+esc(dinner.slice(2).join(' · ')),
+    'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download='dinner.ics';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
+};
+const next=new Date();next.setDate(next.getDate()+1);next.setHours(19,0,0,0);
+$('fWhen').value=localInput(next);
+$('zone').textContent='Select the date and time in '+Intl.DateTimeFormat().resolvedOptions().timeZone+'. Guests see their local time. Check the date before sharing.';
+function route(){
+  clearShare();
+  if(history.state?.preview&&previewData){show(previewData,true);return}
+  const d=read();
+  show(d);
+  if(d||!location.hash)return;
+  if(location.hash.startsWith('#draft=')&&location.hash.length<=2500){
+    try{
+      const data=JSON.parse(decodeURIComponent(location.hash.slice(7)));
+      if(Array.isArray(data)&&data.length===4&&typeof data[0]==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(data[0])&&
+          data.slice(1).every(x=>typeof x==='string'&&x.length<=40&&!/[\u0000-\u001f]/.test(x))){
+        $('fWhen').value=localInput(next).slice(0,11)+data[0];
+        $('fMenu').value=data.slice(1).join('\n');
+        history.replaceState(null,'',location.pathname);
+        $('status').textContent='Your draft is set for tomorrow. Check the date and menu before sharing.';
+        return;
+      }
+    }catch{}
+  }
+  $('status').textContent='This link is incomplete or invalid. Ask the host for a fresh link or create a new invitation.';
+}
+addEventListener('popstate',()=>{route();if(!dinner)$('preview').focus()});
+addEventListener('hashchange',route);
+setInterval(tick,15000);
+route();
+</script>
+</body>
+</html>
