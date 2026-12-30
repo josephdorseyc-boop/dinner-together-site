@@ -69,7 +69,9 @@ tr.moved td:first-of-type{text-decoration:line-through}
 tbody tr:last-child>*{font-weight:750}
 #message{background:#f2eedf;color:#3c5034;padding:.78rem .9rem;border-radius:.75rem;font-size:.95rem;line-height:1.45}
 #share{border:0;text-decoration:underline;text-underline-offset:.21em;min-height:44px;display:block;margin:.25rem auto 0;font-size:.91rem}
-#share[hidden]{display:none}
+#share[hidden],#edit[hidden]{display:none}
+#edit{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:.9rem;border:1px solid var(--olive);border-radius:.7rem;color:var(--olive);text-align:center;font-weight:650;text-decoration:none;padding:.5rem}
+#edit:hover{background:var(--cream)}
 input{width:100%;border:1px solid var(--line);padding:.4rem}
 .aside{font-size:.8rem;color:var(--muted);text-align:center}
 .offer{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
@@ -113,6 +115,7 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 </tbody>
 </table>
 <p id="message" role="status" aria-atomic="true">19:00 再炒青菜。煮飯的開始時間不變，豆腐和青菜都晚 10 分鐘下鍋。</p>
+<a id="edit" href="zh-hant.html?menu=tofu#kitchen" hidden>免費修改這份時間表 →</a>
 <button type="button" id="share" hidden>分享這份時間表</button>
 <input id="manual" readonly hidden aria-label="複製連結">
 <p class="aside">時間僅供示範，假設兩道配菜可同時烹調。</p>
@@ -121,6 +124,7 @@ main{display:block;padding:1.4rem 0}h1{font-size:clamp(2rem,9.2vw,3.4rem);margin
 <h2 id="app-title">換成你家的拿手菜</h2>
 <p class="pitch">Dinner, Together 可依開飯時間倒推最多四道菜的步驟。試試練習模式，看看進度落後時怎麼調整，不會用掉免費的第一餐。</p>
 <a id="get" class="get" rel="noreferrer" href="https://apps.apple.com/app/apple-store/id6821527789?pt=129596771&amp;ct=twRiceDelay&amp;mt=8">到 App Store 查看英文版 App ↗</a>
+<p class="terms"><a id="instructions" href="zh-hant.html?menu=tofu#help">中文操作說明與一次付費方式</a></p>
 <p class="terms"><a href="tw-watch.html">看 16 秒示範影片 ↗</a></p>
 <p class="terms">iPhone 和 iPad 版為英文介面，建議使用英文食譜。第一餐免費，之後可一次付費永久解鎖，無須訂閱或註冊。</p>
 </section>
@@ -134,6 +138,8 @@ const rows = Array.from(document.querySelectorAll('tbody tr'))
 const store = document.getElementById('get')
 const share = document.getElementById('share')
 const fallback = document.getElementById('manual')
+const edit = document.getElementById('edit')
+const instructions = document.getElementById('instructions')
 let delay = 0
 function show(n) {
   delay = [0,10,20].includes(n) ? n : 0
@@ -150,6 +156,14 @@ function show(n) {
   const src = typeof channel==='string' ? channel : ''
   url.searchParams.set('ct',src === 'Clip' ? 'twRiceClip' : data.ct+src+(delay?'Try':''))
   store.href = url.href
+  // Only the preset delay and the existing campaign travel to the planner.
+  const planner = new URL(edit.href)
+  planner.searchParams.set('src', url.searchParams.get('ct'))
+  planner.searchParams.set('delay', String(delay))
+  edit.href = planner.href
+  edit.hidden = false
+  planner.hash = 'help'
+  instructions.href = planner.href
   share.textContent = data.share
   fallback.hidden = true
 }
