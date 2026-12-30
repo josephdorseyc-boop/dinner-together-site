@@ -144,15 +144,6 @@ if(key==='prawns'){
  document.querySelector('.lede').textContent='輸入三道餸各自要幾耐，就知道幾點要開始準備。屋企人遲半個鐘返？改一改開飯時間，成張時間表即刻更新。';
 }
 fields.slice(1).forEach((el,i)=>el.value=preset[i]);
-const delay=params.get('delay');
-if(fromDemo && ['0','10','20'].includes(delay) && !location.hash.startsWith('#plan=') &&
-   key===(source.startsWith('tw')?'tofu':'prawns')){
-  // Rice started at 18:15. Only the two remaining dishes move later.
-  serve.value='19:'+delay.padStart(2,'0');
-  fields[4].value=Number(preset[3])+Number(delay);
-  document.querySelector('h1').textContent=key==='prawns'?'今晚幾點開始煮餸？':'今晚幾點開始煮？';
-  document.getElementById('demoNote').hidden=false;
-}
 function loadPlan(){
   if(!location.hash.startsWith('#plan=')||location.hash.length>2500)return;
   try{
@@ -207,6 +198,15 @@ share.onclick=async()=>{
     manual.value=url;manual.hidden=false;manual.select();
   }
 };
+const delay=params.get('delay');
+if(fromDemo && ['0','10','20'].includes(delay) && !location.hash.startsWith('#plan=') &&
+   key===(source.startsWith('tw')?'tofu':'prawns')){
+  // Rice started at 18:15. Only the two remaining dishes move later.
+  serve.value='19:'+delay.padStart(2,'0');
+  fields[4].value=Number(preset[3])+Number(delay);
+  document.querySelector('h1').textContent=key==='prawns'?'今晚幾點開始煮餸？':'今晚幾點開始煮？';
+  document.getElementById('demoNote').hidden=false;
+}
 loadPlan();
 window.addEventListener('hashchange',()=>{loadPlan();render()});
 controls.hidden=false;
